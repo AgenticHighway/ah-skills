@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-07-16'
+generated_at: '2026-07-17'
 targets:
 - name: 0xmassi-claude-skills
   url: https://github.com/0xMassi/claude-skills
@@ -51,6 +51,20 @@ targets:
   requires_crawler: true
 - name: addyosmani-agent-skills
   url: https://github.com/addyosmani/agent-skills
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+- name: adobe-aio-cli-plugin-ffcpe
+  url: https://github.com/adobe/aio-cli-plugin-ffcpe
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+- name: adobe-aio-lib-telemetry
+  url: https://github.com/adobe/aio-lib-telemetry
   ref: main
   kind: collection
   scan_paths:
@@ -454,6 +468,13 @@ targets:
   scan_paths:
   - '*/SKILL.md'
   requires_crawler: false
+- name: astral-sh-claude-code-plugins
+  url: https://github.com/astral-sh/claude-code-plugins
+  ref: main
+  kind: collection
+  scan_paths:
+  - plugins/*/skills/*/SKILL.md
+  requires_crawler: false
 - name: atcyrus-com
   url: https://www.atcyrus.com/skills
   ref: ''
@@ -554,6 +575,41 @@ targets:
   scan_paths:
   - skills/*/SKILL.md
   requires_crawler: false
+- name: azure-ai-infrastructure-on-azure
+  url: https://github.com/Azure/ai-infrastructure-on-azure
+  ref: main
+  kind: individual
+  scan_paths:
+  - skills/ai-infra/SKILL.md
+  requires_crawler: false
+- name: azure-azure-blueprints
+  url: https://github.com/Azure/azure-blueprints
+  ref: master
+  kind: individual
+  scan_paths:
+  - skills/azure-blueprints-migration/SKILL.md
+  requires_crawler: false
+- name: azure-containerization-assist
+  url: https://github.com/Azure/containerization-assist
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+- name: azure-documentdb-agent-kit
+  url: https://github.com/Azure/documentdb-agent-kit
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+- name: azure-vscode-aks-tools
+  url: https://github.com/Azure/vscode-aks-tools
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
 - name: basetenlabs-baseten-skills
   url: https://github.com/basetenlabs/baseten-skills
   ref: main
@@ -574,6 +630,13 @@ targets:
   kind: awesome-list
   scan_paths: []
   requires_crawler: true
+- name: benjaminastera-antigravity-awesome-skills
+  url: https://github.com/benjaminasterA/antigravity-awesome-skills
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
 - name: bergside-awesome-design-skills
   url: https://github.com/bergside/awesome-design-skills
   ref: main
@@ -699,6 +762,13 @@ targets:
   kind: collection
   scan_paths:
   - '**/SKILL.md'
+  requires_crawler: false
+- name: buildatscale-tv-claude-code-plugins
+  url: https://github.com/buildatscale-tv/claude-code-plugins
+  ref: main
+  kind: collection
+  scan_paths:
+  - plugins/*/skills/*/SKILL.md
   requires_crawler: false
 - name: buildwithclaude-com
   url: https://buildwithclaude.com
@@ -928,6 +998,13 @@ targets:
   scan_paths:
   - skills/*/SKILL.md
   requires_crawler: false
+- name: coinbase-agentic-wallet-skills
+  url: https://github.com/coinbase/agentic-wallet-skills
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
 - name: coleam00-second-brain-skills
   url: https://github.com/coleam00/second-brain-skills
   ref: main
@@ -995,6 +1072,13 @@ targets:
   requires_crawler: false
 - name: coreyhaines31-marketingskills
   url: https://github.com/coreyhaines31/marketingskills
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+- name: crewaiinc-skills
+  url: https://github.com/crewAIInc/skills
   ref: main
   kind: collection
   scan_paths:
@@ -1346,6 +1430,12 @@ targets:
   - free-skills/*/SKILL.md
   - skills/*/SKILL.md
   requires_crawler: false
+- name: frostant-awesome-claude-skills
+  url: https://github.com/frostant/awesome-claude-skills
+  ref: main
+  kind: awesome-list
+  scan_paths: []
+  requires_crawler: true
 - name: fugazi-test-automation-skills-agents
   url: https://github.com/fugazi/test-automation-skills-agents
   ref: main
@@ -1373,6 +1463,14 @@ targets:
   kind: collection
   scan_paths:
   - skills/*/*/SKILL.md
+  requires_crawler: false
+- name: geekjourneyx-md2wechat-skill
+  url: https://github.com/geekjourneyx/md2wechat-skill
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
+  - platforms/openclaw/*/SKILL.md
   requires_crawler: false
 - name: get-zeked-perplexity-super-skills
   url: https://github.com/get-zeked/perplexity-super-skills
@@ -1428,6 +1526,12 @@ targets:
   scan_paths:
   - skills/*/SKILL.md
   requires_crawler: false
+- name: getskillsai-netlify-app
+  url: https://getskillsai.netlify.app
+  ref: ''
+  kind: marketplace
+  scan_paths: []
+  requires_crawler: true
 - name: girikunche-claude-skills-directory
   url: https://github.com/girikunche/claude-skills-directory
   ref: main
@@ -1682,6 +1786,13 @@ targets:
   scan_paths:
   - skills/*/SKILL.md
   requires_crawler: false
+- name: hasura-founder-ops-pack
+  url: https://github.com/hasura/founder-ops-pack
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
 - name: heilcheng-awesome-agent-skills
   url: https://github.com/heilcheng/awesome-agent-skills
   ref: main
@@ -1694,6 +1805,13 @@ targets:
   kind: awesome-list
   scan_paths: []
   requires_crawler: true
+- name: herdiansah-antigravity-skills-master
+  url: https://github.com/herdiansah/Antigravity-Skills-Master
+  ref: main
+  kind: collection
+  scan_paths:
+  - .agent/skills/*/SKILL.md
+  requires_crawler: false
 - name: hesreallyhim-awesome-claude-code
   url: https://github.com/hesreallyhim/awesome-claude-code
   ref: main
@@ -1783,6 +1901,13 @@ targets:
   kind: collection
   scan_paths:
   - skills/*/SKILL.md
+  requires_crawler: false
+- name: hungv47-meta-skills
+  url: https://github.com/hungv47/meta-skills
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/**/SKILL.md
   requires_crawler: false
 - name: iamzhihuix-happy-claude-skills
   url: https://github.com/iamzhihuix/happy-claude-skills
@@ -1973,6 +2098,13 @@ targets:
   scan_paths:
   - skills/*/SKILL.md
   requires_crawler: false
+- name: jimliu-illustrated-agent-skills
+  url: https://github.com/JimLiu/Illustrated-Agent-Skills
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
 - name: johnrogers-claude-swift-engineering
   url: https://github.com/johnrogers/claude-swift-engineering
   ref: main
@@ -2150,6 +2282,20 @@ targets:
   kind: collection
   scan_paths:
   - skills/*/SKILL.md
+  requires_crawler: false
+- name: launchdarkly-ai-tooling
+  url: https://github.com/launchdarkly/ai-tooling
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/**/SKILL.md
+  requires_crawler: false
+- name: launchdarkly-experimental-agent-skills
+  url: https://github.com/launchdarkly/experimental-agent-skills
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/**/SKILL.md
   requires_crawler: false
 - name: lawvable-legal-skills
   url: https://github.com/lawvable/awesome-legal-skills
@@ -2441,10 +2587,31 @@ targets:
   scan_paths:
   - '*/SKILL.md'
   requires_crawler: false
+- name: microsoft-amplifier-bundle-skills
+  url: https://github.com/microsoft/amplifier-bundle-skills
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+- name: microsoft-amplifier-foundation
+  url: https://github.com/microsoft/amplifier-foundation
+  ref: main
+  kind: individual
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
 - name: microsoft-azure-skills
   url: https://github.com/microsoft/azure-skills
   ref: main
   kind: vendor-skills
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+- name: microsoft-dataverse-business-skills
+  url: https://github.com/microsoft/dataverse-business-skills
+  ref: main
+  kind: collection
   scan_paths:
   - skills/*/SKILL.md
   requires_crawler: false
@@ -2513,6 +2680,13 @@ targets:
   kind: collection
   scan_paths:
   - skills/*/SKILL.md
+  requires_crawler: false
+- name: microsoft-winml-cli
+  url: https://github.com/microsoft/winml-cli
+  ref: main
+  kind: individual
+  scan_paths:
+  - skills/use-winml-cli/SKILL.md
   requires_crawler: false
 - name: microsoftdocs-agent-skills
   url: https://github.com/MicrosoftDocs/Agent-Skills
@@ -2608,6 +2782,20 @@ targets:
   requires_crawler: false
 - name: mongodb-tines-claude
   url: https://github.com/mongodb/tines-claude
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+- name: mozilla-bigquery-etl-skills
+  url: https://github.com/mozilla/bigquery-etl-skills
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+- name: mozilla-rag-skills
+  url: https://github.com/mozilla/rag-skills
   ref: main
   kind: collection
   scan_paths:
@@ -2858,6 +3046,13 @@ targets:
   kind: marketplace
   scan_paths: []
   requires_crawler: true
+- name: omer-metin-skills-for-antigravity
+  url: https://github.com/omer-metin/skills-for-antigravity
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
 - name: oneskill-dev
   url: https://oneskill.dev
   ref: ''
@@ -2878,6 +3073,12 @@ targets:
   scan_paths:
   - skills/*/SKILL.md
   requires_crawler: false
+- name: openagentskill-com
+  url: https://www.openagentskill.com
+  ref: ''
+  kind: registry
+  scan_paths: []
+  requires_crawler: true
 - name: openai-openai-developers-for-cursor
   url: https://github.com/openai/openai-developers-for-cursor
   ref: main
@@ -2891,6 +3092,13 @@ targets:
   kind: collection
   scan_paths:
   - skills/**/SKILL.md
+  requires_crawler: false
+- name: openai-snap-o
+  url: https://github.com/openai/snap-o
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
   requires_crawler: false
 - name: openclaudia-openclaudia-skills
   url: https://github.com/OpenClaudia/openclaudia-skills
@@ -2939,6 +3147,20 @@ targets:
   kind: marketplace
   scan_paths: []
   requires_crawler: true
+- name: oracle-accelerated-data-science
+  url: https://github.com/oracle/accelerated-data-science
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+- name: oracle-graalvm-reachability-metadata
+  url: https://github.com/oracle/graalvm-reachability-metadata
+  ref: master
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
 - name: orangebot-skills
   url: https://orangebot.ai/skills
   ref: ''
@@ -3048,10 +3270,24 @@ targets:
   scan_paths:
   - skills/*/SKILL.md
   requires_crawler: false
+- name: pinecone-io-cultivar
+  url: https://github.com/pinecone-io/cultivar
+  ref: main
+  kind: individual
+  scan_paths:
+  - skills/cultivar/SKILL.md
+  requires_crawler: false
 - name: pinecone-io-gemini-cli-extension
   url: https://github.com/pinecone-io/gemini-cli-extension
   ref: main
   kind: vendor-skills
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+- name: pinecone-io-pinecone-codex-plugin
+  url: https://github.com/pinecone-io/pinecone-codex-plugin
+  ref: main
+  kind: collection
   scan_paths:
   - skills/*/SKILL.md
   requires_crawler: false
@@ -3277,6 +3513,13 @@ targets:
   scan_paths:
   - skills/**/SKILL.md
   requires_crawler: false
+- name: redis-redisctl
+  url: https://github.com/redis/redisctl
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
 - name: regenrek-agent-skills
   url: https://github.com/regenrek/agent-skills
   ref: main
@@ -3354,6 +3597,13 @@ targets:
   scan_paths:
   - skills/*/SKILL.md
   requires_crawler: false
+- name: rmyndharis-antigravity-skills
+  url: https://github.com/rmyndharis/antigravity-skills
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
 - name: rohitg00-awesome-claude-code-toolkit
   url: https://github.com/rohitg00/awesome-claude-code-toolkit
   ref: main
@@ -3379,6 +3629,14 @@ targets:
   kind: registry
   scan_paths: []
   requires_crawler: true
+- name: rominirani-antigravity-skills
+  url: https://github.com/rominirani/antigravity-skills
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills_tutorial/*/SKILL.md
+  - gemini-cli-skills/*/SKILL.md
+  requires_crawler: false
 - name: rshankras-apple-skills
   url: https://github.com/rshankras/claude-code-apple-skills
   ref: main
@@ -3540,6 +3798,13 @@ targets:
   scan_paths:
   - '*/SKILL.md'
   requires_crawler: false
+- name: shaom-brand-to-design-md-skill
+  url: https://github.com/shaom/brand-to-design-md-skill
+  ref: main
+  kind: individual
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
 - name: shenli-distributed-system-testing
   url: https://github.com/shenli/distributed-system-testing
   ref: main
@@ -3623,6 +3888,12 @@ targets:
   requires_crawler: true
 - name: skillhub-club
   url: https://skillhub.club
+  ref: ''
+  kind: marketplace
+  scan_paths: []
+  requires_crawler: true
+- name: skillhub-pm
+  url: https://skillhub.pm
   ref: ''
   kind: marketplace
   scan_paths: []
@@ -3858,6 +4129,13 @@ targets:
   scan_paths:
   - skills/*/SKILL.md
   requires_crawler: false
+- name: szoloth-skill-pack
+  url: https://github.com/SZoloth/skill-pack
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
 - name: tddworks-claude-skills
   url: https://github.com/tddworks/claude-skills
   ref: main
@@ -4077,6 +4355,13 @@ targets:
   scan_paths:
   - skills/vercel-cli/SKILL.md
   requires_crawler: false
+- name: vercel-eve
+  url: https://github.com/vercel/eve
+  ref: main
+  kind: individual
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
 - name: vercel-flags
   url: https://github.com/vercel/flags
   ref: main
@@ -4154,6 +4439,13 @@ targets:
   scan_paths:
   - skills/*/SKILL.md
   requires_crawler: false
+- name: vignesh2027-claude-agentic-skills-2-0-version
+  url: https://github.com/vignesh2027/Claude-Agentic-Skills2.0-version
+  ref: main
+  kind: collection
+  scan_paths:
+  - '*/SKILL.md'
+  requires_crawler: false
 - name: voltagent-awesome-agent-skills
   url: https://github.com/VoltAgent/awesome-agent-skills
   ref: main
@@ -4224,6 +4516,13 @@ targets:
   url: https://github.com/WordPress/agent-skills
   ref: main
   kind: vendor-skills
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+- name: workos-oagen
+  url: https://github.com/workos/oagen
+  ref: main
+  kind: collection
   scan_paths:
   - skills/*/SKILL.md
   requires_crawler: false

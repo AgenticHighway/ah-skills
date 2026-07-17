@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-07-16'
+generated_at: '2026-07-17'
 entries:
 - url: https://github.com/BCS1037/awesome-obsidian-skills
   name: BCS1037-awesome-obsidian-skills
@@ -402,3 +402,29 @@ entries:
   reason: 'unverifiable: HTTP 403; cannot determine whether this is a distinct catalog or marketing view of vercel-labs/agent-skills
     (already approved upstream).'
   first_seen: '2026-06-05'
+- url: https://bloome.im/features/agent-skill-marketplace
+  name: bloome-im-skill-marketplace
+  reason: 'unverifiable: no publicly discoverable skill index'
+  first_seen: '2026-07-17'
+- url: https://skills.dev
+  name: skills-dev
+  reason: 'unverifiable: no discoverable skill index — Skills.dev currently redirects to parent company''s marketing page'
+  first_seen: '2026-07-17'
+- url: https://www.skillrank.dev
+  name: skillrank-dev
+  reason: 'unverifiable: no discoverable web-side skill index; browsing is CLI-gated. Re-scout when a public listing URL or
+    REST endpoint is documented.'
+  first_seen: '2026-07-17'
+- url: https://github.com/compnew2006/Spec-Kit-Antigravity-Skills
+  name: compnew2006-spec-kit-antigravity-skills
+  reason: 'unverifiable: could not locate a working SKILL.md path'
+  first_seen: '2026-07-17'
+- url: https://skillsdotmd.com
+  name: skillsdotmd-com
+  reason: 'unverifiable: 503 during vetting; retry when site is reachable'
+  first_seen: '2026-07-17'
+- url: https://github.com/nesbo/dotnet-claude-code-skills
+  name: nesbo-dotnet-claude-code-skills
+  reason: 'unverifiable: SKILL.md files fetched but lack YAML frontmatter; layout is Claude Code plugin style, not spec-compliant
+    Skills collection'
+  first_seen: '2026-07-17'

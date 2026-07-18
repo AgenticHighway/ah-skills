@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-07-16'
+generated_at: '2026-07-18'
 entries:
 - url: https://github.com/BCS1037/awesome-obsidian-skills
   name: BCS1037-awesome-obsidian-skills
@@ -402,3 +402,22 @@ entries:
   reason: 'unverifiable: HTTP 403; cannot determine whether this is a distinct catalog or marketing view of vercel-labs/agent-skills
     (already approved upstream).'
   first_seen: '2026-06-05'
+- url: https://github.com/deepgram/skills
+  name: deepgram-skills
+  reason: 'No license declared — no LICENSE file at repo root, no license field in package.json. Ingesting undeclared-license
+    vendor content is a redistribution risk. Otherwise clean: reachable, spec-compliant (skills/{api,docs,starters,recipes,examples,setup-mcp}/SKILL.md
+    with valid YAML frontmatter), actively maintained (v1.4.0 released 2026-05-01, 10 releases total). Recommend deferring
+    until Deepgram adds an explicit license upstream.'
+  first_seen: '2026-07-18'
+- url: https://github.com/SmartAssets-io/skills
+  name: smartassets-io-skills
+  reason: 'License text could not be verified within fetch budget. Sovereign Source License v0.2 is non-standard; upstream
+    description mentions LLM-training restrictions. Apache-2.0 base + explicit OpenSkills-compatibility framing suggests redistribution
+    intended, but manual review of clause text is required. Note for re-vet: default branch is master (not main), 29 skills
+    live at <name>/SKILL.md at repo root (not skills/*/SKILL.md).'
+  first_seen: '2026-07-18'
+- url: https://github.com/TinyFrontier/runewright
+  name: tinyfrontier-runewright
+  reason: 'Substance and safety are good but ecosystem signal is essentially zero: 1 star, 3 commits, first release 2026-07-17.
+    Runewright blueprint contract may churn before 1.0. Revisit in 4-8 weeks.'
+  first_seen: '2026-07-18'

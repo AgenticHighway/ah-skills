@@ -8,3 +8,4 @@ verdicts-batch*.json
 vet-batch-*.json
 batches/
 scratch/
+scratchpad/

@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-07-16'
+generated_at: '2026-07-19'
 entries:
 - url: https://github.com/BCS1037/awesome-obsidian-skills
   name: BCS1037-awesome-obsidian-skills
@@ -31,11 +31,6 @@ entries:
   name: agentskillexchange-com
   reason: 'unverifiable: 403'
   first_seen: '2026-05-10'
-- url: https://agentskillshub.top
-  name: agentskillshub-top
-  reason: 'unverifiable: HTTP-403 — .top TLD with 61,000+ claimed count are common SEO-chaff signals, but content could not
-    be independently verified.'
-  first_seen: '2026-05-12'
 - url: https://www.agentskillsmarket.space
   name: agentskillsmarket-space
   reason: 'unverifiable: 403 Forbidden on both www and bare host'
@@ -402,3 +397,13 @@ entries:
   reason: 'unverifiable: HTTP 403; cannot determine whether this is a distinct catalog or marketing view of vercel-labs/agent-skills
     (already approved upstream).'
   first_seen: '2026-06-05'
+- url: https://agentskillshub.top
+  name: agentskillshub-top
+  reason: 'unverifiable: HTTP-403 — .top TLD with 61,000+ claimed count are common SEO-chaff signals, but content could not
+    be independently verified.'
+  first_seen: '2026-05-12'
+- url: https://claudeskillhub.ai
+  name: claudeskillhub-ai
+  reason: 'unverifiable: no discoverable index of concrete skills; page reads as a marketing shell with only 3 sample entries.
+    Re-check once a browse/registry page is exposed.'
+  first_seen: '2026-07-19'

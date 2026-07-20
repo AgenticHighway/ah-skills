@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-07-16'
+generated_at: '2026-07-20'
 entries:
 - url: https://github.com/BCS1037/awesome-obsidian-skills
   name: BCS1037-awesome-obsidian-skills
@@ -402,3 +402,13 @@ entries:
   reason: 'unverifiable: HTTP 403; cannot determine whether this is a distinct catalog or marketing view of vercel-labs/agent-skills
     (already approved upstream).'
   first_seen: '2026-06-05'
+- url: https://smithery.ai/skills
+  name: smithery-ai-skills
+  reason: 'unverifiable: smithery.ai returns 429/403 to WebFetch; needs authenticated or headless-browser fetch to confirm
+    skills index shape.'
+  first_seen: '2026-07-20'
+- url: https://mcp.so
+  name: mcp-so
+  reason: 'unverifiable: mcp.so bot-blocks WebFetch (403). Re-check with authenticated crawler to confirm a skills index exists
+    distinct from MCP servers.'
+  first_seen: '2026-07-20'

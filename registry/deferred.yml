@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-07-16'
+generated_at: '2026-07-22'
 entries:
 - url: https://github.com/BCS1037/awesome-obsidian-skills
   name: BCS1037-awesome-obsidian-skills
@@ -402,3 +402,11 @@ entries:
   reason: 'unverifiable: HTTP 403; cannot determine whether this is a distinct catalog or marketing view of vercel-labs/agent-skills
     (already approved upstream).'
   first_seen: '2026-06-05'
+- url: https://claudeskills.wiki
+  name: claudeskills-wiki
+  reason: 'unverifiable: HTTP-503'
+  first_seen: '2026-07-22'
+- url: https://agentkits.net
+  name: agentkits-net
+  reason: 'unverifiable: HTTP-403'
+  first_seen: '2026-07-22'

@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-07-16'
+generated_at: '2026-07-23'
 targets:
 - name: 0xmassi-claude-skills
   url: https://github.com/0xMassi/claude-skills
@@ -49,6 +49,13 @@ targets:
   kind: awesome-list
   scan_paths: []
   requires_crawler: true
+- name: adamlyttleapps-claude-skill-aso-appstore-screenshots
+  url: https://github.com/adamlyttleapps/claude-skill-aso-appstore-screenshots
+  ref: main
+  kind: individual
+  scan_paths:
+  - SKILL.md
+  requires_crawler: false
 - name: addyosmani-agent-skills
   url: https://github.com/addyosmani/agent-skills
   ref: main
@@ -142,6 +149,12 @@ targets:
   url: https://agentskills.io
   ref: ''
   kind: registry
+  scan_paths: []
+  requires_crawler: true
+- name: agentskills-me
+  url: https://agentskills.me
+  ref: ''
+  kind: marketplace
   scan_paths: []
   requires_crawler: true
 - name: agentskills-spec-repo
@@ -488,6 +501,12 @@ targets:
   scan_paths:
   - skills/*/SKILL.md
   requires_crawler: false
+- name: augmentclaude-com
+  url: https://augmentclaude.com
+  ref: ''
+  kind: marketplace
+  scan_paths: []
+  requires_crawler: true
 - name: auth0-agent-skills
   url: https://github.com/auth0/agent-skills
   ref: main
@@ -759,6 +778,13 @@ targets:
   kind: registry
   scan_paths: []
   requires_crawler: true
+- name: chroma-core-agent-skills
+  url: https://github.com/chroma-core/agent-skills
+  ref: main
+  kind: vendor-skills
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
 - name: circlefin-skills
   url: https://github.com/circlefin/skills
   ref: master
@@ -2172,6 +2198,13 @@ targets:
   scan_paths:
   - skills/*/SKILL.md
   requires_crawler: false
+- name: leonxlnx-taste-skill
+  url: https://github.com/Leonxlnx/taste-skill
+  ref: main
+  kind: collection
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
 - name: leoyeai-openclaw-master-skills
   url: https://github.com/LeoYeAI/openclaw-master-skills
   ref: main
@@ -2871,6 +2904,13 @@ targets:
   scan_paths:
   - '*/SKILL.md'
   requires_crawler: false
+- name: op7418-claude-to-im-skill
+  url: https://github.com/op7418/Claude-to-IM-skill
+  ref: main
+  kind: individual
+  scan_paths:
+  - SKILL.md
+  requires_crawler: false
 - name: open-circle-agent-skills
   url: https://github.com/open-circle/agent-skills
   ref: main
@@ -2878,6 +2918,12 @@ targets:
   scan_paths:
   - skills/*/SKILL.md
   requires_crawler: false
+- name: openagentskill-com
+  url: https://www.openagentskill.com
+  ref: ''
+  kind: registry
+  scan_paths: []
+  requires_crawler: true
 - name: openai-openai-developers-for-cursor
   url: https://github.com/openai/openai-developers-for-cursor
   ref: main
@@ -3153,6 +3199,13 @@ targets:
   kind: awesome-list
   scan_paths: []
   requires_crawler: true
+- name: prisma-cursor-plugin
+  url: https://github.com/prisma/cursor-plugin
+  ref: main
+  kind: vendor-skills
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
 - name: prisma-prisma-next
   url: https://github.com/prisma/prisma-next
   ref: main

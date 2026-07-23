@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-07-16'
+generated_at: '2026-07-23'
 entries:
 - url: https://github.com/BCS1037/awesome-obsidian-skills
   name: BCS1037-awesome-obsidian-skills
@@ -307,10 +307,6 @@ entries:
   name: shyft-ai
   reason: 'unverifiable: HTTP 403 bot-gated'
   first_seen: '2026-05-22'
-- url: https://github.com/simonw/claude-skills
-  name: simonw-claude-skills
-  reason: Repo archived per README; content moved to anthropics/skills. Cannot confirm current spec-compliance.
-  first_seen: '2026-05-31'
 - url: https://www.skill-marketplace.com
   name: skill-marketplace-com
   reason: 'unverifiable: 403 / ECONNREFUSED'
@@ -402,3 +398,17 @@ entries:
   reason: 'unverifiable: HTTP 403; cannot determine whether this is a distinct catalog or marketing view of vercel-labs/agent-skills
     (already approved upstream).'
   first_seen: '2026-06-05'
+- url: https://github.com/simonw/claude-skills
+  name: simonw-claude-skills
+  reason: Repo archived per README; content moved to anthropics/skills. Cannot confirm current spec-compliance.
+  first_seen: '2026-05-31'
+- url: https://github.com/dukelyuu/skills-marketplace
+  name: dukelyuu-skills-marketplace
+  reason: Platform tooling without bundled catalog - nothing for the scanner to walk. Re-evaluate if the project ships a bundled
+    skills/ dir or publishes a hosted instance.
+  first_seen: '2026-07-23'
+- url: https://skillscatalog.ai
+  name: skillscatalog-ai
+  reason: 'unverifiable: no discoverable server-rendered index of concrete skills; catalog uses client-side rendering and
+    API is gated'
+  first_seen: '2026-07-23'

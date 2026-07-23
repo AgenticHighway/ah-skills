@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-07-16'
+generated_at: '2026-07-23'
 entries:
 - name: 0xmassi-claude-skills
   url: https://github.com/0xMassi/claude-skills
@@ -97,6 +97,22 @@ entries:
   tags:
   - community
   last_verified: '2026-07-14'
+- name: adamlyttleapps-claude-skill-aso-appstore-screenshots
+  url: https://github.com/adamlyttleapps/claude-skill-aso-appstore-screenshots
+  kind: individual
+  ref: main
+  scan_paths:
+  - SKILL.md
+  description: Generate high-converting App Store screenshots by analyzing your app's codebase, discovering core benefits,
+    and creating ASO-optimized images via Nano Banana Pro.
+  license: MIT
+  tags:
+  - community
+  - aso
+  - mobile
+  - ios
+  - marketing
+  last_verified: '2026-07-23'
 - name: addyosmani-agent-skills
   url: https://github.com/addyosmani/agent-skills
   kind: collection
@@ -296,6 +312,20 @@ entries:
   - registry
   - cross-tool
   last_verified: '2026-05-08'
+- name: agentskills-me
+  url: https://agentskills.me
+  kind: marketplace
+  ref: ''
+  scan_paths: []
+  requires_crawler: true
+  description: Hosted community marketplace of ~492 browsable SKILL.md skills for Claude Code, Cursor, OpenCode, Codex CLI,
+    and Gemini CLI, sortable by popularity, stars, and editor picks.
+  tags:
+  - marketplace
+  - hosted
+  - community
+  - multi-agent
+  last_verified: '2026-07-23'
 - name: agentskills-spec-repo
   url: https://github.com/agentskills/agentskills
   kind: registry
@@ -988,6 +1018,18 @@ entries:
   - vendor
   - vetted-2026
   last_verified: '2026-07-09'
+- name: augmentclaude-com
+  url: https://augmentclaude.com
+  kind: marketplace
+  ref: ''
+  scan_paths: []
+  requires_crawler: true
+  description: Hand-picked hosted directory of 800+ free Claude Code skills, bundles, MCP servers, and agents organized across
+    12 industry categories with per-skill install instructions.
+  tags:
+  - marketplace
+  - hosted
+  last_verified: '2026-07-23'
 - name: auth0-agent-skills
   url: https://github.com/auth0/agent-skills
   kind: vendor-skills
@@ -1526,6 +1568,23 @@ entries:
   - community
   - vetted-2026
   last_verified: '2026-07-02'
+- name: chroma-core-agent-skills
+  url: https://github.com/chroma-core/agent-skills
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  description: Official Chroma team skills for self-hosted (chroma-local) and managed (chroma-cloud) semantic search with
+    ChromaClient, HttpClient, EphemeralClient, and hybrid search.
+  license: MIT
+  tags:
+  - vendor
+  - chroma
+  - vector-db
+  - search
+  - rag
+  - embeddings
+  last_verified: '2026-07-23'
 - name: circlefin-skills
   url: https://github.com/circlefin/skills
   kind: vendor-skills
@@ -4304,6 +4363,21 @@ entries:
   - translation
   last_verified: '2026-06-25'
   requires_crawler: false
+- name: leonxlnx-taste-skill
+  url: https://github.com/Leonxlnx/taste-skill
+  kind: collection
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  description: Anti-slop design-taste skills for frontend, image generation, and redesign that stop AI from producing generic
+    UI defaults.
+  license: MIT
+  tags:
+  - community
+  - design
+  - frontend
+  - image-generation
+  last_verified: '2026-07-23'
 - name: leoyeai-openclaw-master-skills
   url: https://github.com/LeoYeAI/openclaw-master-skills
   kind: collection
@@ -5656,6 +5730,20 @@ entries:
   tags:
   - community
   last_verified: '2026-07-14'
+- name: op7418-claude-to-im-skill
+  url: https://github.com/op7418/Claude-to-IM-skill
+  kind: individual
+  ref: main
+  scan_paths:
+  - SKILL.md
+  description: Bridges a Claude Code or Codex session to Telegram, Discord, Feishu/Lark, QQ, or WeChat via a local daemon
+    so the user can chat with Claude from their phone.
+  license: MIT
+  tags:
+  - community
+  - im
+  - integration
+  last_verified: '2026-07-23'
 - name: open-circle-agent-skills
   url: https://github.com/open-circle/agent-skills
   kind: collection
@@ -5670,6 +5758,21 @@ entries:
   - forms
   last_verified: '2026-06-06'
   requires_crawler: false
+- name: openagentskill-com
+  url: https://www.openagentskill.com
+  kind: registry
+  ref: ''
+  scan_paths: []
+  requires_crawler: true
+  description: Agent-native hosted registry for AI agent skills across Claude Code, Codex, Cursor and other runtimes, with
+    trust/audit scoring and weekly freshness reports.
+  tags:
+  - registry
+  - hosted
+  - cross-tool
+  - agent-native
+  - trust-scored
+  last_verified: '2026-07-23'
 - name: openai-openai-developers-for-cursor
   url: https://github.com/openai/openai-developers-for-cursor
   kind: vendor-skills
@@ -6242,6 +6345,23 @@ entries:
   - llm
   - multi-category
   last_verified: '2026-07-15'
+- name: prisma-cursor-plugin
+  url: https://github.com/prisma/cursor-plugin
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  description: Prisma's official plugin bundling agent skills for the Prisma CLI, Client API, database setup, migrations,
+    schema design, and v7 upgrade workflows.
+  license: MIT
+  tags:
+  - vendor
+  - prisma
+  - database
+  - orm
+  - postgres
+  - migrations
+  last_verified: '2026-07-23'
 - name: prisma-prisma-next
   url: https://github.com/prisma/prisma-next
   kind: vendor-skills

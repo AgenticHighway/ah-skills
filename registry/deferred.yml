@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-07-16'
+generated_at: '2026-07-24'
 entries:
 - url: https://github.com/BCS1037/awesome-obsidian-skills
   name: BCS1037-awesome-obsidian-skills
@@ -31,11 +31,6 @@ entries:
   name: agentskillexchange-com
   reason: 'unverifiable: 403'
   first_seen: '2026-05-10'
-- url: https://agentskillshub.top
-  name: agentskillshub-top
-  reason: 'unverifiable: HTTP-403 — .top TLD with 61,000+ claimed count are common SEO-chaff signals, but content could not
-    be independently verified.'
-  first_seen: '2026-05-12'
 - url: https://www.agentskillsmarket.space
   name: agentskillsmarket-space
   reason: 'unverifiable: 403 Forbidden on both www and bare host'
@@ -124,10 +119,6 @@ entries:
   reason: 'unverifiable: vetter egress blocked (HTTP 403). Note: affiliated GitHub repo shows AI-spam signals; vet carefully
     on re-evaluation.'
   first_seen: '2026-06-21'
-- url: https://clskillshub.com
-  name: clskillshub
-  reason: 'unverifiable: HTTP 403'
-  first_seen: '2026-06-01'
 - url: https://github.com/dashed/claude-marketplace
   name: dashed-claude-marketplace
   reason: 'unverifiable: GitHub raw content and API endpoints returned 403/blocked; could only confirm repo not archived.
@@ -291,10 +282,6 @@ entries:
   name: replit-agent-marketplace
   reason: 'unverifiable: HTTP 403; cannot distinguish Replit Agent product page from a distinct skills catalog.'
   first_seen: '2026-06-05'
-- url: https://github.com/saeed-vayghan/gemini-agent-skills
-  name: saeed-vayghan-gemini-agent-skills
-  reason: 'unverifiable: could not retrieve SKILL.md frontmatter within 5-fetch cap'
-  first_seen: '2026-05-23'
 - url: https://github.com/serenakeyitan/awesome-openclaw-roles
   name: serenakeyitan-awesome-openclaw-roles
   reason: 'unverifiable: last commit date not surfaced; other checks pass.'
@@ -402,3 +389,30 @@ entries:
   reason: 'unverifiable: HTTP 403; cannot determine whether this is a distinct catalog or marketing view of vercel-labs/agent-skills
     (already approved upstream).'
   first_seen: '2026-06-05'
+- url: https://agentskillshub.top
+  name: agentskillshub-top
+  reason: 'unverifiable: HTTP-403 — .top TLD with 61,000+ claimed count are common SEO-chaff signals, but content could not
+    be independently verified.'
+  first_seen: '2026-05-12'
+- url: https://clskillshub.com
+  name: clskillshub
+  reason: 'unverifiable: HTTP 403'
+  first_seen: '2026-06-01'
+- url: https://github.com/saeed-vayghan/gemini-agent-skills
+  name: saeed-vayghan-gemini-agent-skills
+  reason: 'unverifiable: could not retrieve SKILL.md frontmatter within 5-fetch cap'
+  first_seen: '2026-05-23'
+- url: https://github.com/spences10/svelte-claude-skills
+  name: spences10-svelte-claude-skills
+  reason: 'superseded: content consolidated into svelte-skills-kit; scout should verify and ingest that successor repo instead.'
+  first_seen: '2026-07-24'
+- url: https://github.com/SteelMorgan/cursor-anthropic-skills
+  name: steelmorgan-cursor-anthropic-skills
+  reason: Self-declared deprecated by author; also largely re-bundles upstream anthropics-skills + Claude Code Templates which
+    are already scannable via their original repos, risking duplicate/stale indexing.
+  first_seen: '2026-07-24'
+- url: https://hub.skild.sh
+  name: skild-hub
+  reason: 'unverifiable: could not confirm live catalog contents or activity from the fetch; likely JS-rendered SPA needing
+    a crawler with JS execution.'
+  first_seen: '2026-07-24'

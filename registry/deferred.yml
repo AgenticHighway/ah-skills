@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-07-16'
+generated_at: '2026-07-25'
 entries:
 - url: https://github.com/BCS1037/awesome-obsidian-skills
   name: BCS1037-awesome-obsidian-skills
@@ -402,3 +402,31 @@ entries:
   reason: 'unverifiable: HTTP 403; cannot determine whether this is a distinct catalog or marketing view of vercel-labs/agent-skills
     (already approved upstream).'
   first_seen: '2026-06-05'
+- url: https://skillscatalog.ai
+  name: skillscatalog-ai
+  reason: 'unverifiable: catalog page content not accessible; /catalog returned only page title with no visible skill listings'
+  first_seen: '2026-07-25'
+- url: https://skillreg.dev
+  name: skillreg-dev
+  reason: 'unverifiable: primary offering is a private-registry SaaS; public /skills contents not confirmed on landing page'
+  first_seen: '2026-07-25'
+- url: https://github.com/VoltAgent/awesome-openclaw-skills
+  name: voltagent-awesome-openclaw-skills
+  reason: 'unverifiable: star-count fabrication signal — reported 51,505 on a niche awesome-list inconsistent with ecosystem
+    size'
+  first_seen: '2026-07-25'
+- url: https://github.com/garrytan/gstack
+  name: garrytan-gstack
+  reason: 'unverifiable: SKILL.md scan path — root has only SKILL.md.tmpl; no skills/ dir found. Star count (124k) fabrication
+    signal.'
+  first_seen: '2026-07-25'
+- url: https://github.com/Leonxlnx/taste-skill
+  name: leonxlnx-taste-skill
+  reason: 'unverifiable: SKILL.md file path — root SKILL.md 404 and skills/ layout unconfirmed. Star count (67k) fabrication
+    signal.'
+  first_seen: '2026-07-25'
+- url: https://github.com/code-yeongyu/oh-my-openagent
+  name: code-yeongyu-oh-my-openagent
+  reason: 'unverifiable: SKILL.md files not confirmed under .opencode/skills/*/SKILL.md; custom SUL-1.0 license; star count
+    trips fabrication signal'
+  first_seen: '2026-07-25'

@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-07-16'
+generated_at: '2026-07-26'
 entries:
 - url: https://github.com/BCS1037/awesome-obsidian-skills
   name: BCS1037-awesome-obsidian-skills
@@ -402,3 +402,34 @@ entries:
   reason: 'unverifiable: HTTP 403; cannot determine whether this is a distinct catalog or marketing view of vercel-labs/agent-skills
     (already approved upstream).'
   first_seen: '2026-06-05'
+- url: https://github.com/aegntic/cldcde
+  name: aegntic-cldcde
+  reason: 'unverifiable: kind classification unclear. Repo is a hybrid platform/hub rather than an awesome-list, and the actual
+    skills/ folder contents were not confirmed with a SKILL.md sample within the fetch budget. Re-evaluate after inspecting
+    cldcde.cc''s registry API and the skills/ tree.'
+  first_seen: '2026-07-26'
+- url: https://github.com/littleben/awesomeAgentskills
+  name: littleben-awesome-agentskills
+  reason: 'unverifiable spec-compliance: does not meet awesome-list criterion (0 external skill-repo links) and does not use
+    SKILL.md convention (skill folders contain README.md instead). Needs reclassification and confirmation of an actual SKILL.md
+    path before ingestion.'
+  first_seen: '2026-07-26'
+- url: https://sub-agents.directory
+  name: sub-agents-directory
+  reason: 'unverifiable skill-format match: content is sub-agent prompts + MCP servers rather than SKILL.md-format skills.
+    Needs a downstream policy decision on whether the scanner should ingest adjacent artifacts (sub-agents, MCPs) or restrict
+    to SKILL.md-format skills only.'
+  first_seen: '2026-07-26'
+- url: https://blender-skills.vercel.app
+  name: blender-skills-vercel-app
+  reason: 'kind mismatch: submitted as ''collection'' but URL is a Vercel-hosted marketing site (not a git tree the scanner
+    can walk). Should be resubmitted either as marketplace with requires_crawler:true, or with url=https://github.com/arjun988/blender-skills
+    and confirmed SKILL.md layout.'
+  first_seen: '2026-07-26'
+- url: https://github.com/mistralai/cookbook
+  name: mistralai-cookbook
+  reason: 'unverifiable: both skills/cookbook-review/SKILL.md and skills/check-stale-cookbooks/SKILL.md are plain markdown
+    starting with ''# ... Skill'' — no YAML frontmatter delimited by --- and therefore no machine-readable description field.
+    Files do not conform to the Claude/Anthropic skill spec the scanner expects. Repo itself is a large 1,079-commit cookbook
+    (MIT, main) — reachable and active, but these two SKILL.md files may need to be re-verified after Mistral adopts frontmatter.'
+  first_seen: '2026-07-26'

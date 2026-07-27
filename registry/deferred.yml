@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-07-16'
+generated_at: '2026-07-27'
 entries:
 - url: https://github.com/BCS1037/awesome-obsidian-skills
   name: BCS1037-awesome-obsidian-skills
@@ -402,3 +402,18 @@ entries:
   reason: 'unverifiable: HTTP 403; cannot determine whether this is a distinct catalog or marketing view of vercel-labs/agent-skills
     (already approved upstream).'
   first_seen: '2026-06-05'
+- url: https://github.com/AKCodez/higgsfield-claude-skills
+  name: akcodez-higgsfield-claude-skills
+  reason: 'unverifiable: could not fetch any SKILL.md to confirm frontmatter/description spec, and could not obtain last-commit
+    date. Repo may be slash-commands format rather than SKILL.md skills. No LICENSE at root.'
+  first_seen: '2026-07-27'
+- url: https://github.com/aapersh/strategy-skills-for-claude
+  name: aapersh-strategy-skills-for-claude
+  reason: Files ship as skills/<NN-category>/<skill-name>.md with markdown-bold pseudo-frontmatter, not YAML SKILL.md. README
+    instructs users to rename per-file before use. No LICENSE. Needs upstream fix or wrapper before ingest.
+  first_seen: '2026-07-27'
+- url: https://github.com/Graphify-Labs/graphify
+  name: graphify-labs-graphify
+  reason: non-canonical SKILL.md filename casing — repo ships graphify/skill.md (lowercase), Linux case-sensitive scanner
+    globs will silently skip it. Awaiting upstream rename to graphify/SKILL.md before re-vetting.
+  first_seen: '2026-07-27'

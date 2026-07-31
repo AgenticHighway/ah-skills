@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-07-16'
+generated_at: '2026-07-31'
 entries:
 - url: https://github.com/BCS1037/awesome-obsidian-skills
   name: BCS1037-awesome-obsidian-skills
@@ -402,3 +402,8 @@ entries:
   reason: 'unverifiable: HTTP 403; cannot determine whether this is a distinct catalog or marketing view of vercel-labs/agent-skills
     (already approved upstream).'
   first_seen: '2026-06-05'
+- url: https://skillsmd.dev
+  name: skillsmd-dev
+  reason: 'unverifiable: index page renders but no populated concrete-skill list observable (client-side fetch in progress);
+    revisit after site fully populates'
+  first_seen: '2026-07-31'

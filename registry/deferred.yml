@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-07-16'
+generated_at: '2026-08-01'
 entries:
 - url: https://github.com/BCS1037/awesome-obsidian-skills
   name: BCS1037-awesome-obsidian-skills
@@ -402,3 +402,7 @@ entries:
   reason: 'unverifiable: HTTP 403; cannot determine whether this is a distinct catalog or marketing view of vercel-labs/agent-skills
     (already approved upstream).'
   first_seen: '2026-06-05'
+- url: https://github.com/Onevium/awesome-claude-skills
+  name: onevium-awesome-claude-skills
+  reason: 'brand new empty: scaffolding-only, zero concrete SKILL.md files to ingest; re-evaluate when skills are added'
+  first_seen: '2026-08-01'

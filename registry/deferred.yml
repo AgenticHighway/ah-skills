@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-07-16'
+generated_at: '2026-08-02'
 entries:
 - url: https://github.com/BCS1037/awesome-obsidian-skills
   name: BCS1037-awesome-obsidian-skills
@@ -128,11 +128,6 @@ entries:
   name: clskillshub
   reason: 'unverifiable: HTTP 403'
   first_seen: '2026-06-01'
-- url: https://github.com/dashed/claude-marketplace
-  name: dashed-claude-marketplace
-  reason: 'unverifiable: GitHub raw content and API endpoints returned 403/blocked; could only confirm repo not archived.
-    Layout and SKILL.md frontmatter could not be confirmed.'
-  first_seen: '2026-06-05'
 - url: https://discoveraiskills.com
   name: discoveraiskills-com
   reason: 'unverifiable: homepage returns 403 to WebFetch and curl; cannot confirm index, activity, or gating'
@@ -401,4 +396,9 @@ entries:
   name: vercel-agents-marketplace
   reason: 'unverifiable: HTTP 403; cannot determine whether this is a distinct catalog or marketing view of vercel-labs/agent-skills
     (already approved upstream).'
+  first_seen: '2026-06-05'
+- url: https://github.com/dashed/claude-marketplace
+  name: dashed-claude-marketplace
+  reason: 'unverifiable: GitHub raw content and API endpoints returned 403/blocked; could only confirm repo not archived.
+    Layout and SKILL.md frontmatter could not be confirmed.'
   first_seen: '2026-06-05'

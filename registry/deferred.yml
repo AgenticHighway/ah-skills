@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-07-16'
+generated_at: '2026-08-03'
 entries:
 - url: https://github.com/BCS1037/awesome-obsidian-skills
   name: BCS1037-awesome-obsidian-skills
@@ -198,10 +198,6 @@ entries:
   reason: 'unverifiable: HTTP 403 from WebFetch on jfrog.com. JFrog is legitimate but cannot confirm specific skills-registry
     page lists concrete skills'
   first_seen: '2026-05-16'
-- url: https://github.com/jmanhype/claude-code-plugin-marketplace
-  name: jmanhype-claude-code-plugin-marketplace
-  reason: 'unverifiable: environment restricts GitHub MCP to agentichighway/ah-skills only.'
-  first_seen: '2026-05-30'
 - url: https://kissmyskills.com
   name: kissmyskills-com
   reason: 'unverifiable: egress proxy blocks non-github hosts (HTTP 403)'
@@ -307,18 +303,10 @@ entries:
   name: shyft-ai
   reason: 'unverifiable: HTTP 403 bot-gated'
   first_seen: '2026-05-22'
-- url: https://github.com/simonw/claude-skills
-  name: simonw-claude-skills
-  reason: Repo archived per README; content moved to anthropics/skills. Cannot confirm current spec-compliance.
-  first_seen: '2026-05-31'
 - url: https://www.skill-marketplace.com
   name: skill-marketplace-com
   reason: 'unverifiable: 403 / ECONNREFUSED'
   first_seen: '2026-05-10'
-- url: https://skilldex-web.vercel.app
-  name: skilldex-vercel-app
-  reason: 'unverifiable: vercel-hosted demo subdomain returns 403'
-  first_seen: '2026-05-08'
 - url: https://skillery.dev
   name: skillery-dev
   reason: 'Unverifiable: sandbox blocks non-github hosts.'
@@ -402,3 +390,19 @@ entries:
   reason: 'unverifiable: HTTP 403; cannot determine whether this is a distinct catalog or marketing view of vercel-labs/agent-skills
     (already approved upstream).'
   first_seen: '2026-06-05'
+- url: https://github.com/jmanhype/claude-code-plugin-marketplace
+  name: jmanhype-claude-code-plugin-marketplace
+  reason: 'unverifiable: environment restricts GitHub MCP to agentichighway/ah-skills only.'
+  first_seen: '2026-05-30'
+- url: https://github.com/simonw/claude-skills
+  name: simonw-claude-skills
+  reason: Repo archived per README; content moved to anthropics/skills. Cannot confirm current spec-compliance.
+  first_seen: '2026-05-31'
+- url: https://skilldex-web.vercel.app
+  name: skilldex-vercel-app
+  reason: 'unverifiable: vercel-hosted demo subdomain returns 403'
+  first_seen: '2026-05-08'
+- url: https://github.com/mvanhorn/last30days-skill
+  name: mvanhorn-last30days-skill
+  reason: SKILL.md valid but 'openclaw' branding in frontmatter is flagged for verification per sanity-check rules.
+  first_seen: '2026-08-03'

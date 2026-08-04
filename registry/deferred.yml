@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-07-16'
+generated_at: '2026-08-04'
 entries:
 - url: https://github.com/BCS1037/awesome-obsidian-skills
   name: BCS1037-awesome-obsidian-skills
@@ -402,3 +402,35 @@ entries:
   reason: 'unverifiable: HTTP 403; cannot determine whether this is a distinct catalog or marketing view of vercel-labs/agent-skills
     (already approved upstream).'
   first_seen: '2026-06-05'
+- url: https://noriskillsets.dev
+  name: noriskillsets-dev
+  reason: 'unverifiable: client-side SPA, WebFetch cannot render catalog; /api/skills returned 401'
+  first_seen: '2026-08-04'
+- url: https://enact.tools
+  name: enact-tools
+  reason: 'unverifiable: landing page 200 but no visible listings; /registry and /tools both 404'
+  first_seen: '2026-08-04'
+- url: https://openskills.space
+  name: openskills-space
+  reason: 'unverifiable: fetch budget exhausted; needs follow-up pass'
+  first_seen: '2026-08-04'
+- url: https://github.com/wandb/weave-claude-code
+  name: wandb-weave-claude-code
+  reason: 'unverifiable: fetch cap 5/5 consumed before direct verification of repo layout'
+  first_seen: '2026-08-04'
+- url: https://getskillsai.org
+  name: getskillsai-org
+  reason: 'unverifiable: WebFetch 403 (bot-blocked)'
+  first_seen: '2026-08-04'
+- url: https://vault.productwithattitude.com
+  name: productwithattitude-vault
+  reason: 'unverifiable: content may be prompt-templates rather than SKILL.md; needs follow-up crawl'
+  first_seen: '2026-08-04'
+- url: https://cursor.directory
+  name: cursor-directory
+  reason: 'unverifiable: HTTP 429 rate-limited across attempts'
+  first_seen: '2026-08-04'
+- url: https://agent-skills.cc
+  name: agent-skills-cc
+  reason: 'unverifiable: WebFetch 403 (Cloudflare/bot-gated)'
+  first_seen: '2026-08-04'

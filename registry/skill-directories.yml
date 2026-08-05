@@ -1,5 +1,5 @@
 version: 1
-generated_at: '2026-07-16'
+generated_at: '2026-08-05'
 entries:
 - name: 0xmassi-claude-skills
   url: https://github.com/0xMassi/claude-skills
@@ -245,6 +245,19 @@ entries:
   - marketplace
   - hosted
   last_verified: '2026-06-24'
+- name: agent37-platform-agent37-skills-collection
+  url: https://github.com/agent37-platform/agent37-skills-collection
+  kind: collection
+  ref: main
+  scan_paths:
+  - plugins/*/skills/*/SKILL.md
+  requires_crawler: false
+  description: '3-skill Claude AI collection: yc-advisor (434 YC/PG essays), local-review, generate-prompt-request.'
+  license: MIT
+  tags:
+  - community
+  - collection
+  last_verified: '2026-08-05'
 - name: agenticskills-io
   url: https://agenticskills.io
   kind: registry
@@ -282,6 +295,20 @@ entries:
   - 1k+
   - security-audited
   last_verified: '2026-07-16'
+- name: agentskills-codes
+  url: https://agentskills.codes
+  kind: registry
+  ref: ''
+  scan_paths: []
+  requires_crawler: true
+  description: Open registry of installable SKILL.md skills scanned daily, supporting Claude Code, Codex, GitHub Copilot,
+    and Antigravity.
+  tags:
+  - registry
+  - hosted
+  - cross-agent
+  - large
+  last_verified: '2026-08-05'
 - name: agentskills-io
   url: https://agentskills.io
   kind: registry
@@ -796,6 +823,19 @@ entries:
   - ray
   last_verified: '2026-06-20'
   requires_crawler: false
+- name: apidog-apidog-cli-skills
+  url: https://github.com/apidog/apidog-cli-skills
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - .well-known/agent-skills/*/SKILL.md
+  requires_crawler: false
+  description: Apidog's official CLI Agent Skills for API management, automated tests and CI workflows.
+  tags:
+  - vendor
+  - apidog
+  last_verified: '2026-08-05'
+  notes: SKILL.md files live at .well-known/agent-skills/*/SKILL.md, not skills/*/SKILL.md.
 - name: apify-agent-skills
   url: https://github.com/apify/agent-skills
   kind: vendor-skills
@@ -988,6 +1028,20 @@ entries:
   - vendor
   - vetted-2026
   last_verified: '2026-07-09'
+- name: augmentclaude-com
+  url: https://augmentclaude.com
+  kind: marketplace
+  ref: ''
+  scan_paths: []
+  requires_crawler: true
+  description: Curated directory of Claude Code skills, bundles, MCP servers, and agents organized by 12 industry categories
+    with curl-based installer.
+  tags:
+  - marketplace
+  - hosted
+  - curated
+  - bundles
+  last_verified: '2026-08-05'
 - name: auth0-agent-skills
   url: https://github.com/auth0/agent-skills
   kind: vendor-skills
@@ -1668,6 +1722,20 @@ entries:
   - registry
   - hosted
   last_verified: '2026-07-16'
+- name: claudeskil-com
+  url: https://claudeskil.com
+  kind: marketplace
+  ref: ''
+  scan_paths: []
+  requires_crawler: true
+  description: Independent community-run registry of SKILL.md skills, AI prompts, and MCP servers with one-line npx install
+    for Claude Code, Codex, Cursor, Windsurf, Raycast, Warp.
+  tags:
+  - marketplace
+  - hosted
+  - cli
+  - cross-agent
+  last_verified: '2026-08-05'
 - name: claudeskills-info
   url: https://claudeskills.info
   kind: marketplace
@@ -1742,6 +1810,21 @@ entries:
   last_verified: '2026-07-08'
   description: Clerk official skills — core, cli, setup, mobile, billing, testing, backend-api
   requires_crawler: false
+- name: clickhouse-agent-skills
+  url: https://github.com/ClickHouse/agent-skills
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Official ClickHouse vendor skills covering best-practices, architecture advising, chdb datastore/SQL, Postgres
+    infra, and ClickStack OTel collector.
+  license: Apache-2.0
+  tags:
+  - vendor
+  - clickhouse
+  - database
+  last_verified: '2026-08-05'
 - name: cloudai-x-claude-workflow-v2
   url: https://github.com/CloudAI-X/claude-workflow-v2
   kind: collection
@@ -1870,6 +1953,19 @@ entries:
   - analytics
   last_verified: '2026-06-03'
   requires_crawler: false
+- name: cohere-ai-vllm-skills
+  url: https://github.com/cohere-ai/vllm-skills
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Cohere's vLLM automation skills (install, test runner, rebase assistants) for the vLLM upstream tracking workflow.
+  license: Apache-2.0
+  tags:
+  - vendor
+  - cohere
+  last_verified: '2026-08-05'
 - name: coleam00-second-brain-skills
   url: https://github.com/coleam00/second-brain-skills
   kind: collection
@@ -2246,6 +2342,19 @@ entries:
   - vendor
   - official
   last_verified: '2026-06-11'
+- name: dchuk-claude-code-tauri-skills
+  url: https://github.com/dchuk/claude-code-tauri-skills
+  kind: collection
+  ref: main
+  scan_paths:
+  - tauri/*/SKILL.md
+  requires_crawler: false
+  description: 39 Tauri v2 development skills covering setup, security, dev, distribution.
+  tags:
+  - community
+  - collection
+  - tauri
+  last_verified: '2026-08-05'
 - name: deanpeters-product-manager-skills
   url: https://github.com/deanpeters/Product-Manager-Skills
   kind: collection
@@ -2317,6 +2426,20 @@ entries:
   - marketplace
   last_verified: '2026-07-07'
   requires_crawler: false
+- name: dmccreary-claude-skills
+  url: https://github.com/dmccreary/claude-skills
+  kind: collection
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: '19 educational skills: learning graphs, chapters, glossary/FAQ, P5.js sims, network/timeline/Venn viz.'
+  license: CC-BY-NC-SA-4.0
+  tags:
+  - community
+  - collection
+  - education
+  last_verified: '2026-08-05'
 - name: dmgrok-agent-skills-directory
   url: https://github.com/dmgrok/agent_skills_directory
   kind: registry
@@ -2341,6 +2464,24 @@ entries:
   last_verified: '2026-07-08'
   description: Docker Sandboxes kits with kit-author skill
   requires_crawler: false
+- name: dokhacgiakhoa-agent-skills-4-vibe-coding-cli
+  url: https://github.com/Dokhacgiakhoa/Agent-Skills-4-Vibe-Coding-CLI
+  kind: collection
+  ref: main
+  scan_paths:
+  - .agent/skills/*/SKILL.md
+  - .agent/skills/**/SKILL.md
+  requires_crawler: false
+  description: 573 fractal skills for vibe-coding CLI across Google Antigravity and other agents; NPM-installed scaffolding
+    under .agent/ tree.
+  license: MIT
+  tags:
+  - community
+  - cli
+  - large
+  - cross-tool
+  last_verified: '2026-08-05'
+  notes: Skills live under .agent/skills/, not skills/. scan_paths reflect that.
 - name: donchitos-claude-code-game-studios
   url: https://github.com/Donchitos/Claude-Code-Game-Studios
   kind: collection
@@ -2510,6 +2651,22 @@ entries:
   - elevenlabs
   last_verified: '2026-06-20'
   requires_crawler: false
+- name: eodhistoricaldata-eodhd-claude-skills
+  url: https://github.com/EodHistoricalData/eodhd-claude-skills
+  kind: collection
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: 'EODHD financial-data plugin: OAuth MCP server (80 tools) + 7 workflow skills + financial-analyst agent + 5
+    slash commands.'
+  license: MIT
+  tags:
+  - community
+  - collection
+  - vendor
+  - finance
+  last_verified: '2026-08-05'
 - name: epicgames-unreal-engine-skills-for-claude-code-plugin
   url: https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin
   kind: vendor-skills
@@ -2766,6 +2923,21 @@ entries:
   - education
   last_verified: '2026-05-09'
   requires_crawler: false
+- name: garethmanning-education-agent-skills
+  url: https://github.com/GarethManning/education-agent-skills
+  kind: collection
+  ref: main
+  scan_paths:
+  - skills/*/*/SKILL.md
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: 165 evidence-grounded AI education skills across 20 pedagogical domains for teachers, schools, and EdTech.
+  license: CC-BY-SA-4.0
+  tags:
+  - community
+  - education
+  - large
+  last_verified: '2026-08-05'
 - name: get-zeked-perplexity-super-skills
   url: https://github.com/get-zeked/perplexity-super-skills
   kind: collection
@@ -2813,6 +2985,19 @@ entries:
   last_verified: '2026-07-08'
   description: Sentry dotagents CLI for managing agent skill dependencies
   requires_crawler: false
+- name: getsentry-junior
+  url: https://github.com/getsentry/junior
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Sentry's Junior repo shipping agent skills for junior developer and QA workflows.
+  license: Apache-2.0
+  tags:
+  - vendor
+  - sentry
+  last_verified: '2026-08-05'
 - name: getsentry-sentry
   url: https://github.com/getsentry/sentry
   kind: vendor-skills
@@ -2829,6 +3014,19 @@ entries:
   - 1k+
   - vetted-2026
   last_verified: '2026-07-09'
+- name: getsentry-sentry-cocoa
+  url: https://github.com/getsentry/sentry-cocoa
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Sentry's Cocoa SDK repository shipping agent skill for relay conformance auditing.
+  license: MIT
+  tags:
+  - vendor
+  - sentry
+  last_verified: '2026-08-05'
 - name: getsentry-skills
   url: https://github.com/getsentry/skills
   kind: collection
@@ -3022,6 +3220,21 @@ entries:
   - react
   last_verified: '2026-05-27'
   requires_crawler: false
+- name: goldenwing-360-claude-security-skills
+  url: https://github.com/GoldenWing-360/claude-security-skills
+  kind: collection
+  ref: main
+  scan_paths:
+  - '*/SKILL.md'
+  requires_crawler: false
+  description: 25+ defensive-security skills for Claude Code (WordPress/VPS/Cloudflare/Next.js hardening, MCP security, OWASP
+    LLM Top 10).
+  license: MIT
+  tags:
+  - community
+  - collection
+  - security
+  last_verified: '2026-08-05'
 - name: google-agents-cli
   url: https://github.com/google/agents-cli
   kind: collection
@@ -3199,6 +3412,19 @@ entries:
   - google
   last_verified: '2026-07-15'
   requires_crawler: false
+- name: grafana-grafana-infinity-datasource
+  url: https://github.com/grafana/grafana-infinity-datasource
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Grafana's Infinity datasource plugin shipping skills for querying and configuring the datasource.
+  license: Apache-2.0
+  tags:
+  - vendor
+  - grafana
+  last_verified: '2026-08-05'
 - name: grafana-skills
   url: https://github.com/grafana/skills
   kind: vendor-skills
@@ -3856,6 +4082,18 @@ entries:
   - community
   - typescript
   last_verified: '2026-06-11'
+- name: jetbrains-context
+  url: https://github.com/JetBrains/context
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: JetBrains' context-search / blast-radius agent skills for repository intelligence.
+  tags:
+  - vendor
+  - jetbrains
+  last_verified: '2026-08-05'
 - name: jetbrains-klibs-skills
   url: https://github.com/JetBrains/klibs-io
   kind: vendor-skills
@@ -3870,6 +4108,20 @@ entries:
   - kotlin
   last_verified: '2026-06-30'
   requires_crawler: false
+- name: jetbrains-phpstorm-claude-marketplace
+  url: https://github.com/JetBrains/phpstorm-claude-marketplace
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: JetBrains' PhpStorm Claude marketplace bundling PHP-focused agent skills.
+  license: MIT
+  tags:
+  - vendor
+  - jetbrains
+  - php
+  last_verified: '2026-08-05'
 - name: jetbrains-skills
   url: https://github.com/JetBrains/skills
   kind: vendor-skills
@@ -3884,6 +4136,19 @@ entries:
   - curated
   - aggregator
   last_verified: '2026-06-24'
+- name: jetbrains-teamcity-cli
+  url: https://github.com/JetBrains/teamcity-cli
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: JetBrains' TeamCity CLI shipping skills for teamcity-cli usage and migration.
+  license: Apache-2.0
+  tags:
+  - vendor
+  - jetbrains
+  last_verified: '2026-08-05'
 - name: jezweb-claude-skills
   url: https://github.com/jezweb/claude-skills
   kind: collection
@@ -3896,6 +4161,20 @@ entries:
   tags:
   - community
   last_verified: '2026-07-16'
+- name: jianshuo-claude-skills
+  url: https://github.com/jianshuo/claude-skills
+  kind: collection
+  ref: main
+  scan_paths:
+  - '*/SKILL.md'
+  requires_crawler: false
+  description: 13+ Claude Code video-production skills (transcribe/translate/dub/multicam/subtitles/reframe) + WeChat publishing.
+  license: MIT
+  tags:
+  - community
+  - collection
+  - video
+  last_verified: '2026-08-05'
 - name: jiayaoqijia-cryptoskill
   url: https://github.com/jiayaoqijia/cryptoskill
   kind: registry
@@ -3924,6 +4203,22 @@ entries:
   - chinese
   last_verified: '2026-07-10'
   requires_crawler: false
+- name: jimliu-illustrated-agent-skills
+  url: https://github.com/JimLiu/Illustrated-Agent-Skills
+  kind: collection
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Companion skills to the Chinese book 'Illustrated Agent Skills' (book-illustrator, content-analyzer, interview
+    writing, outliner, adversarial-polish, info-digest).
+  license: custom-book-attribution
+  tags:
+  - community
+  - writing
+  - chinese
+  last_verified: '2026-08-05'
+  notes: 'License is non-standard: study/reference only, commercial use requires author permission.'
 - name: johnrogers-claude-swift-engineering
   url: https://github.com/johnrogers/claude-swift-engineering
   kind: collection
@@ -4130,6 +4425,19 @@ entries:
   - jetbrains
   - vetted-2026
   last_verified: '2026-07-03'
+- name: kubernetes-sigs-maintainer-tools
+  url: https://github.com/kubernetes-sigs/maintainer-tools
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Kubernetes SIGs' maintainer-tools shipping agent skills for commit-from-changes and PR templating.
+  license: Apache-2.0
+  tags:
+  - vendor
+  - kubernetes
+  last_verified: '2026-08-05'
 - name: laguagu-claude-code-nextjs-skills
   url: https://github.com/laguagu/claude-code-nextjs-skills
   kind: collection
@@ -4159,6 +4467,19 @@ entries:
   - vendor
   - vetted-2026
   last_verified: '2026-07-11'
+- name: lambdatest-testmuai-cursor-plugin
+  url: https://github.com/LambdaTest/testmuai-cursor-plugin
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: LambdaTest's TestMuAI Cursor plugin shipping skills for visual-regression, accessibility, debug automation,
+    HyperExecute, and mobile testing.
+  tags:
+  - vendor
+  - lambdatest
+  last_verified: '2026-08-05'
 - name: langchain-ai-langchain-skills
   url: https://github.com/langchain-ai/langchain-skills
   kind: vendor-skills
@@ -4186,6 +4507,19 @@ entries:
   - observability
   last_verified: '2026-06-08'
   requires_crawler: false
+- name: langchain-ai-openwiki
+  url: https://github.com/langchain-ai/openwiki
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: LangChain's OpenWiki with agent skills for writing connectors and mermaid diagrams.
+  license: MIT
+  tags:
+  - vendor
+  - langchain
+  last_verified: '2026-08-05'
 - name: langchain-lca-skills
   url: https://github.com/langchain-ai/lca-skills
   kind: vendor-skills
@@ -4265,6 +4599,31 @@ entries:
   last_verified: '2026-07-08'
   description: Laravel's official collection of agent skills
   requires_crawler: false
+- name: laravel-cloud-cli
+  url: https://github.com/laravel/cloud-cli
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Laravel's Cloud CLI repo with agent skill for deploying to Laravel Cloud.
+  tags:
+  - vendor
+  - laravel
+  last_verified: '2026-08-05'
+- name: laravel-nightwatch-cursor-plugin
+  url: https://github.com/laravel/nightwatch-cursor-plugin
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Laravel's Nightwatch Cursor plugin with agent skill for configuring Nightwatch.
+  license: MIT
+  tags:
+  - vendor
+  - laravel
+  last_verified: '2026-08-05'
 - name: lawvable-legal-skills
   url: https://github.com/lawvable/awesome-legal-skills
   kind: collection
@@ -4304,6 +4663,20 @@ entries:
   - translation
   last_verified: '2026-06-25'
   requires_crawler: false
+- name: leehyunbin0131-claude-ros2-skills
+  url: https://github.com/Leehyunbin0131/claude-ros2-skills
+  kind: collection
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Claude Code skills for ROS 2 Jazzy (ros2-troubleshooting, ros2-microros).
+  license: Apache-2.0
+  tags:
+  - community
+  - collection
+  - robotics
+  last_verified: '2026-08-05'
 - name: leoyeai-openclaw-master-skills
   url: https://github.com/LeoYeAI/openclaw-master-skills
   kind: collection
@@ -4605,6 +4978,19 @@ entries:
   - vendor
   - vetted-2026
   last_verified: '2026-07-11'
+- name: makenotion-cursor-notion-plugin
+  url: https://github.com/makenotion/cursor-notion-plugin
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Notion's Cursor plugin bundling Notion MCP server plus agent skills for find, search, page/database creation,
+    task workflows, and meeting intelligence.
+  tags:
+  - vendor
+  - notion
+  last_verified: '2026-08-05'
 - name: makenotion-notion-cookbook
   url: https://github.com/makenotion/notion-cookbook
   kind: vendor-skills
@@ -4687,6 +5073,20 @@ entries:
   - pentest
   last_verified: '2026-06-28'
   requires_crawler: false
+- name: mastering-claude-skills
+  url: https://mastering-claude.com/skills
+  kind: registry
+  ref: ''
+  scan_paths: []
+  requires_crawler: true
+  description: Curated Claude Code skills library aggregating official Anthropic, community collections, and marketplace-trending
+    skills, cross-referenced against tester notes and security flags.
+  tags:
+  - registry
+  - hosted
+  - curated
+  - cross-agent
+  last_verified: '2026-08-05'
 - name: mathewgeejo-agent-skills
   url: https://github.com/mathewgeejo/agent-skills
   kind: collection
@@ -4831,6 +5231,20 @@ entries:
   - community
   last_verified: '2026-06-30'
   requires_crawler: false
+- name: michtio-craftcms-claude-skills
+  url: https://github.com/michtio/craftcms-claude-skills
+  kind: collection
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: 13 Craft CMS 5 skills (plugin/module dev, site dev, DDEV/servd) plus 6 autonomous agents.
+  license: MIT
+  tags:
+  - community
+  - collection
+  - craftcms
+  last_verified: '2026-08-05'
 - name: microck-ordinary-claude-skills
   url: https://github.com/Microck/ordinary-claude-skills
   kind: collection
@@ -4855,6 +5269,62 @@ entries:
   last_verified: '2026-07-08'
   description: Microsoft Azure skills — Entra Agent ID and other Azure-focused skills
   requires_crawler: false
+- name: microsoft-directxmath
+  url: https://github.com/microsoft/DirectXMath
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Microsoft DirectXMath SIMD linear algebra library with agent skill for DirectXMath usage.
+  license: MIT
+  tags:
+  - vendor
+  - microsoft
+  - graphics
+  last_verified: '2026-08-05'
+- name: microsoft-directxtex
+  url: https://github.com/microsoft/DirectXTex
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Microsoft DirectXTex texture processing library with agent skills for usage, texture-converter, and texture-assembler.
+  license: MIT
+  tags:
+  - vendor
+  - microsoft
+  - graphics
+  last_verified: '2026-08-05'
+- name: microsoft-directxtk
+  url: https://github.com/microsoft/DirectXTK
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Microsoft DirectX Tool Kit for DirectX 11 shipping agent skills for DirectXTK usage and tutorial guidance.
+  license: MIT
+  tags:
+  - vendor
+  - microsoft
+  - graphics
+  last_verified: '2026-08-05'
+- name: microsoft-directxtk12
+  url: https://github.com/microsoft/DirectXTK12
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Microsoft DirectX Tool Kit for DirectX 12 with agent skills for DirectXTK12 usage.
+  license: MIT
+  tags:
+  - vendor
+  - microsoft
+  - graphics
+  last_verified: '2026-08-05'
 - name: microsoft-eval-guide
   url: https://github.com/microsoft/eval-guide
   kind: collection
@@ -4864,6 +5334,21 @@ entries:
   last_verified: '2026-07-08'
   description: Microsoft eval-guide with eval-result-interpreter skill
   requires_crawler: false
+- name: microsoft-olive
+  url: https://github.com/microsoft/Olive
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Microsoft Olive AI model optimization framework with agent skill for the olive-ai CLI and workflow configs.
+  license: MIT
+  tags:
+  - vendor
+  - microsoft
+  - ai
+  - onnx
+  last_verified: '2026-08-05'
 - name: microsoft-playwright-cli
   url: https://github.com/microsoft/playwright-cli
   kind: collection
@@ -4889,6 +5374,36 @@ entries:
   - power-platform
   last_verified: '2026-07-10'
   requires_crawler: false
+- name: microsoft-rushstack
+  url: https://github.com/microsoft/rushstack
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Microsoft Rush Stack monorepo tools with agent skill for Rush best practices and command guidance.
+  license: MIT
+  tags:
+  - vendor
+  - microsoft
+  - monorepo
+  last_verified: '2026-08-05'
+- name: microsoft-sarif-sdk
+  url: https://github.com/microsoft/sarif-sdk
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Microsoft SARIF SDK with agent skill for emitting SARIF v2.1.0 logs conforming to the AI-generated-findings
+    profile.
+  license: MIT
+  tags:
+  - vendor
+  - microsoft
+  - security
+  - sarif
+  last_verified: '2026-08-05'
 - name: microsoft-skills
   url: https://github.com/microsoft/skills
   kind: vendor-skills
@@ -5019,6 +5534,19 @@ entries:
   - docs
   last_verified: '2026-06-20'
   requires_crawler: false
+- name: mistralai-cookbook
+  url: https://github.com/mistralai/cookbook
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Mistral AI's cookbook repo with agent skills for cookbook review and stale-cookbook detection.
+  license: MIT
+  tags:
+  - vendor
+  - mistral
+  last_verified: '2026-08-05'
 - name: mizchi-skills
   url: https://github.com/mizchi/skills
   kind: collection
@@ -5183,6 +5711,21 @@ entries:
   - vetted-2026
   last_verified: '2026-07-02'
   requires_crawler: false
+- name: multica-ai-andrej-karpathy-skills
+  url: https://github.com/multica-ai/andrej-karpathy-skills
+  kind: collection
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Multi-agent-runtime skill packaging Karpathy's LLM coding guidelines (Think Before Coding, Simplicity First,
+    Surgical Changes, Goal-Driven Execution) for Claude Code and Cursor.
+  license: MIT
+  tags:
+  - community
+  - claude-code
+  - cursor
+  last_verified: '2026-08-05'
 - name: muratcankoylan-agent-skills-for-context-engineering
   url: https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering
   kind: collection
@@ -5454,6 +5997,20 @@ entries:
   last_verified: '2026-07-08'
   description: Nick Nisi's marketplace of Claude Plugins
   requires_crawler: false
+- name: nimadorostkar-claude-skills-collection
+  url: https://github.com/nimadorostkar/Claude-Skills-collection
+  kind: collection
+  ref: main
+  scan_paths:
+  - skills/*/*/SKILL.md
+  requires_crawler: false
+  description: Curated library of 137 production-grade skills for Claude and other AI coding agents, organized by category.
+  license: MIT
+  tags:
+  - community
+  - collection
+  - large
+  last_verified: '2026-08-05'
 - name: nisarth-claude-skills-store
   url: https://github.com/nisarth/claude-skills-store
   kind: collection
@@ -5670,6 +6227,20 @@ entries:
   - forms
   last_verified: '2026-06-06'
   requires_crawler: false
+- name: openagentskill-com
+  url: https://www.openagentskill.com
+  kind: registry
+  ref: ''
+  scan_paths: []
+  requires_crawler: true
+  description: Hosted agent skill registry with task-to-skill resolution API supporting Codex, Claude Code, Cursor, and MCP-compatible
+    agents.
+  tags:
+  - registry
+  - hosted
+  - cross-agent
+  - large
+  last_verified: '2026-08-05'
 - name: openai-openai-developers-for-cursor
   url: https://github.com/openai/openai-developers-for-cursor
   kind: vendor-skills
@@ -6031,6 +6602,19 @@ entries:
   - pinecone
   - vetted-2026
   last_verified: '2026-07-03'
+- name: pinecone-io-cultivar
+  url: https://github.com/pinecone-io/cultivar
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Pinecone's Cultivar CLI (skill evaluation framework) with agent skill for scaffolding and running skill evals.
+  license: MIT
+  tags:
+  - vendor
+  - pinecone
+  last_verified: '2026-08-05'
 - name: pinecone-io-gemini-cli-extension
   url: https://github.com/pinecone-io/gemini-cli-extension
   kind: vendor-skills
@@ -6100,6 +6684,35 @@ entries:
   - planetscale
   - vetted-2026
   last_verified: '2026-07-13'
+- name: planetscale-vscode-agent-plugin
+  url: https://github.com/planetscale/vscode-agent-plugin
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: PlanetScale's VSCode agent plugin bundling database skills (neki, mysql, vitess, postgres).
+  license: MIT
+  tags:
+  - vendor
+  - planetscale
+  last_verified: '2026-08-05'
+- name: plugin87-ux-ui-agent-skills
+  url: https://github.com/plugin87/ux-ui-agent-skills
+  kind: collection
+  ref: main
+  scan_paths:
+  - .claude/skills/*/SKILL.md
+  requires_crawler: false
+  description: 17 UX/UI skills covering DTCG design tokens, component libraries, WCAG 2.2 audits, framework code generation,
+    and design-system migration.
+  license: MIT
+  tags:
+  - community
+  - design
+  - ux
+  - claude-code
+  last_verified: '2026-08-05'
 - name: pluginmarketplace-ai
   url: https://pluginmarketplace.ai
   kind: marketplace
@@ -6242,6 +6855,22 @@ entries:
   - llm
   - multi-category
   last_verified: '2026-07-15'
+- name: prisma-prisma
+  url: https://github.com/prisma/prisma
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Prisma's core ORM repo shipping 75+ agent skills (prisma-next runtime, build, debug, migrations, quickstart,
+    contract, feedback, etc.).
+  license: Apache-2.0
+  tags:
+  - vendor
+  - prisma
+  - large
+  last_verified: '2026-08-05'
+  notes: Large repo with ~75 SKILL.md files under skills/.
 - name: prisma-prisma-next
   url: https://github.com/prisma/prisma-next
   kind: vendor-skills
@@ -6605,6 +7234,32 @@ entries:
   - vendor
   - vetted-2026
   last_verified: '2026-07-11'
+- name: resend-react-email
+  url: https://github.com/resend/react-email
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Resend's React Email library shipping an agent skill for building React-based HTML email templates.
+  license: MIT
+  tags:
+  - vendor
+  - resend
+  last_verified: '2026-08-05'
+- name: resend-resend-cli
+  url: https://github.com/resend/resend-cli
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Resend's official CLI with agent skill for operating the Resend platform from the terminal.
+  license: MIT
+  tags:
+  - vendor
+  - resend
+  last_verified: '2026-08-05'
 - name: resend-skills
   url: https://github.com/resend/resend-skills
   kind: vendor-skills
@@ -6710,6 +7365,20 @@ entries:
   last_verified: '2026-07-08'
   description: Claude Code skills for Apple platform development
   requires_crawler: false
+- name: rtfm-it-services-llc-msp-claude-skills
+  url: https://github.com/RTFM-IT-Services-LLC/msp-claude-skills
+  kind: collection
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Claude Code skills tailored for Managed Service Providers.
+  license: CC-BY-NC-SA-4.0
+  tags:
+  - community
+  - collection
+  - msp
+  last_verified: '2026-08-05'
 - name: run-llama-llamaparse-agent-skills
   url: https://github.com/run-llama/llamaparse-agent-skills
   kind: vendor-skills
@@ -6797,6 +7466,31 @@ entries:
   - sanity
   last_verified: '2026-07-14'
   requires_crawler: false
+- name: sanity-io-context
+  url: https://github.com/sanity-io/context
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Sanity's context repo with agent skills for shaping agents and dialing context.
+  tags:
+  - vendor
+  - sanity
+  last_verified: '2026-08-05'
+- name: sanity-io-next-sanity
+  url: https://github.com/sanity-io/next-sanity
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Sanity's next-sanity integration shipping skill for Sanity live cache components.
+  license: MIT
+  tags:
+  - vendor
+  - sanity
+  last_verified: '2026-08-05'
 - name: sanjay3290-ai-skills
   url: https://github.com/sanjay3290/ai-skills
   kind: collection
@@ -7216,6 +7910,34 @@ entries:
   tags:
   - community
   last_verified: '2026-06-11'
+- name: skillmake-xyz
+  url: https://skillmake.xyz
+  kind: marketplace
+  ref: ''
+  scan_paths: []
+  requires_crawler: true
+  description: Curated marketplace of vetted, agent-installable SKILL.md skills with per-skill source inspection and demo
+    playback before install.
+  tags:
+  - marketplace
+  - hosted
+  - curated
+  - security-scanned
+  last_verified: '2026-08-05'
+- name: skillmarketplace-ai
+  url: https://skillmarketplace.ai
+  kind: marketplace
+  ref: ''
+  scan_paths: []
+  requires_crawler: true
+  description: Community-run hosted marketplace aggregating SKILL.md skills from GitHub for Claude Code, OpenAI Codex CLI,
+    and ChatGPT.
+  tags:
+  - marketplace
+  - hosted
+  - large
+  - github-indexed
+  last_verified: '2026-08-05'
 - name: skillmatic-ai-awesome-agent-skills
   url: https://github.com/skillmatic-ai/awesome-agent-skills
   kind: awesome-list
@@ -7229,6 +7951,21 @@ entries:
   - community
   - vetted-2026
   last_verified: '2026-07-11'
+- name: skillproof-dev
+  url: https://skillproof.dev
+  kind: registry
+  ref: ''
+  scan_paths: []
+  requires_crawler: true
+  description: Discovery-queue registry that crawls GitHub every 12 hours for new SKILL.md files across Claude Code, Cursor,
+    Codex, and other AI coding agents; hand-tests before listing.
+  tags:
+  - registry
+  - hosted
+  - crawler
+  - cross-agent
+  - large
+  last_verified: '2026-08-05'
 - name: skillregistry-io
   url: https://skillregistry.io
   kind: registry
@@ -7382,6 +8119,19 @@ entries:
   - cli
   - multi-agent
   last_verified: '2026-07-04'
+- name: skindhu-skind-skills
+  url: https://github.com/skindhu/skind-skills
+  kind: collection
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Claude Code skill collection with us-stock-researcher and educational-video-creator (Remotion) skills.
+  license: MIT
+  tags:
+  - community
+  - collection
+  last_verified: '2026-08-05'
 - name: skydoves-compose-performance-skills
   url: https://github.com/skydoves/compose-performance-skills
   kind: collection
@@ -7425,6 +8175,21 @@ entries:
   - official
   last_verified: '2026-06-08'
   requires_crawler: false
+- name: smithery-ai
+  url: https://smithery.ai
+  kind: registry
+  ref: ''
+  scan_paths: []
+  requires_crawler: true
+  description: MCP server registry that has expanded into agent skills discovery; the smithery-ai/cli installs both MCP servers
+    and skills for agents including Claude.
+  tags:
+  - registry
+  - hosted
+  - mcp
+  - cli
+  - large
+  last_verified: '2026-08-05'
 - name: snailsploit-claude-red
   url: https://github.com/SnailSploit/Claude-Red
   kind: collection
@@ -7439,6 +8204,33 @@ entries:
   - community
   - security
   last_verified: '2026-05-28'
+- name: snowflakedb-snowflake-cursor-plugin
+  url: https://github.com/snowflakedb/snowflake-cursor-plugin
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Snowflake's Cursor plugin containing MCP setup skill for Snowflake integration.
+  license: Apache-2.0
+  tags:
+  - vendor
+  - snowflake
+  last_verified: '2026-08-05'
+- name: snowflakedb-snowpipe-streaming-sdk-examples
+  url: https://github.com/snowflakedb/snowpipe-streaming-sdk-examples
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Snowflake's Snowpipe streaming SDK examples with agent skills for Kafka connector, streaming quickstart, and
+    custom consumers.
+  license: CC-BY-4.0
+  tags:
+  - vendor
+  - snowflake
+  last_verified: '2026-08-05'
 - name: softaworks-agent-toolkit
   url: https://github.com/softaworks/agent-toolkit
   kind: collection
@@ -7737,6 +8529,19 @@ entries:
   - vendor
   - official
   last_verified: '2026-05-28'
+- name: temporalio-cursor-temporal-plugin
+  url: https://github.com/temporalio/cursor-temporal-plugin
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Temporal's Cursor plugin containing skills for Temporal developer workflow and Temporal Cloud setup.
+  license: MIT
+  tags:
+  - vendor
+  - temporal
+  last_verified: '2026-08-05'
 - name: terrylica-cc-skills
   url: https://github.com/terrylica/cc-skills
   kind: marketplace
@@ -7907,6 +8712,19 @@ entries:
   - trailofbits
   last_verified: '2026-07-14'
   requires_crawler: false
+- name: trailofbits-necessist
+  url: https://github.com/trailofbits/necessist
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Trail of Bits' Necessist mutation-testing tool with agent skill for necessist-audit.
+  license: AGPL-3.0
+  tags:
+  - vendor
+  - trailofbits
+  last_verified: '2026-08-05'
 - name: trailofbits-skills
   url: https://github.com/trailofbits/skills
   kind: vendor-skills
@@ -8006,6 +8824,19 @@ entries:
   - upstash
   last_verified: '2026-07-15'
   requires_crawler: false
+- name: upstash-ratelimit-js
+  url: https://github.com/upstash/ratelimit-js
+  kind: individual
+  ref: main
+  scan_paths:
+  - skills/SKILL.md
+  requires_crawler: false
+  description: Upstash's ratelimit-js SDK shipping an agent skill at skills/SKILL.md.
+  license: MIT
+  tags:
+  - vendor
+  - upstash
+  last_verified: '2026-08-05'
 - name: upstash-skills
   url: https://github.com/upstash/skills
   kind: vendor-skills
@@ -8020,6 +8851,19 @@ entries:
   - official
   - vetted-2026
   last_verified: '2026-07-13'
+- name: upstash-workflow-js
+  url: https://github.com/upstash/workflow-js
+  kind: individual
+  ref: main
+  scan_paths:
+  - skills/SKILL.md
+  requires_crawler: false
+  description: Upstash's workflow-js SDK shipping an agent skill.
+  license: MIT
+  tags:
+  - vendor
+  - upstash
+  last_verified: '2026-08-05'
 - name: utkusen-sast-skills
   url: https://github.com/utkusen/sast-skills
   kind: collection
@@ -8252,6 +9096,33 @@ entries:
   last_verified: '2026-07-08'
   description: Vercel Workflow SDK with workflow skill
   requires_crawler: false
+- name: vinnie357-claude-skills
+  url: https://github.com/vinnie357/claude-skills
+  kind: collection
+  ref: main
+  scan_paths:
+  - plugins/*/skills/*/SKILL.md
+  requires_crawler: false
+  description: Claude Code skills collection organized as plugins with nested skills (Nushell primary language).
+  license: MIT
+  tags:
+  - community
+  - collection
+  last_verified: '2026-08-05'
+- name: vm0-ai-vm0-skills
+  url: https://github.com/vm0-ai/vm0-skills
+  kind: collection
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Community collection of ~70 reusable Agent Skills across financial, legal, marketing, technical, and general-business
+    domains packaged per the agent-skills spec.
+  tags:
+  - community
+  - collection
+  - cross-domain
+  last_verified: '2026-08-05'
 - name: voltagent-awesome-agent-skills
   url: https://github.com/VoltAgent/awesome-agent-skills
   kind: awesome-list
@@ -8281,6 +9152,19 @@ entries:
   - subagents
   license: MIT
   last_verified: '2026-07-04'
+- name: voltagent-skills
+  url: https://github.com/VoltAgent/skills
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: VoltAgent's first-party agent skills for create-voltagent, docs bundle, core reference, and best practices.
+  license: MIT
+  tags:
+  - vendor
+  - voltagent
+  last_verified: '2026-08-05'
 - name: w95-awesome-claude-corporate-skills
   url: https://github.com/w95/awesome-claude-corporate-skills
   kind: collection
@@ -8408,6 +9292,19 @@ entries:
   - vendor
   - 1k+
   last_verified: '2026-07-16'
+- name: workos-oagen
+  url: https://github.com/workos/oagen
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: WorkOS's oagen (OpenAPI codegen) repo shipping agent skills for generating SDKs, extractors, and emitters.
+  license: MIT
+  tags:
+  - vendor
+  - workos
+  last_verified: '2026-08-05'
 - name: workos-skills
   url: https://github.com/workos/skills
   kind: vendor-skills
@@ -8624,6 +9521,35 @@ entries:
   - cross-tool
   - vetted-2026
   last_verified: '2026-07-05'
+- name: zapier-gtm-cheat-codes
+  url: https://github.com/zapier/gtm-cheat-codes
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/**/SKILL.md
+  requires_crawler: false
+  description: Zapier's GTM Cheat Codes shipping agent skills for install, gtm-ops, marketing, sales-revops, and customer-support
+    workflows.
+  license: MIT
+  tags:
+  - vendor
+  - zapier
+  - gtm
+  last_verified: '2026-08-05'
+- name: zapier-sdk
+  url: https://github.com/zapier/sdk
+  kind: vendor-skills
+  ref: main
+  scan_paths:
+  - skills/*/SKILL.md
+  requires_crawler: false
+  description: Zapier's SDK repo with agent skill for zapier-sdk usage.
+  license: MIT
+  tags:
+  - vendor
+  - zapier
+  - sdk
+  last_verified: '2026-08-05'
 - name: zlanqing-codex-claude-academic-skills
   url: https://github.com/zLanqing/codex-claude-academic-skills
   kind: collection

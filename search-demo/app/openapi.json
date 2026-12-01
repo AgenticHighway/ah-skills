@@ -1,0 +1,1519 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "agent-skills / mcp-servers query service",
+    "description": "Hybrid search over the agent_skills and mcp_servers Qdrant collections (read-only), a non-deterministic LLM threat scan for skill text (POST /scan), and a scan-and-record path that writes the verdict onto the skill's Qdrant point (POST /scan/skill).",
+    "version": "1.4.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "parameters": [
+          {
+            "name": "asset_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "skill",
+                "mcp"
+              ],
+              "type": "string",
+              "default": "skill",
+              "title": "Asset Type"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/query": {
+      "post": {
+        "summary": "Query",
+        "operationId": "query_query_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scan": {
+      "post": {
+        "summary": "Scan",
+        "description": "Non-deterministic threat scan: send the skill text to an LLM (litellm /\nOpenRouter) with the Cisco threat-analysis prompt and return its structured\nfindings / overall_assessment / primary_threats verdict. See scan_service.",
+        "operationId": "scan_scan_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScanResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream LLM call failed or returned unparseable output"
+          },
+          "503": {
+            "description": "Scan LLM not configured (no API key)"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scan/skill": {
+      "post": {
+        "summary": "Scan Skill",
+        "description": "Scan an already-indexed skill and record the verdict on its Qdrant point.\n\nIdentify the skill by `point_id` (or `content_hash`); the service reads its\nSKILL.md text, runs the same non-deterministic scan as POST /scan, writes a\ntop-level `llm_scan` payload field, and returns it. A recent scan for\nunchanged content + model + prompt is reused (`skipped: true`) unless\n`force: true`. See scan_index.",
+        "operationId": "scan_skill_scan_skill_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScanSkillRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScanSkillResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No agent_skills point matched point_id / content_hash"
+          },
+          "502": {
+            "description": "Upstream LLM call failed or returned unparseable output"
+          },
+          "503": {
+            "description": "Scan LLM not configured (no API key)"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "LlmScan": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "prompt_version": {
+            "type": "string",
+            "title": "Prompt Version"
+          },
+          "scanned_at": {
+            "type": "string",
+            "title": "Scanned At"
+          },
+          "content_sha256": {
+            "type": "string",
+            "title": "Content Sha256"
+          },
+          "max_severity": {
+            "type": "string",
+            "enum": [
+              "CRITICAL",
+              "HIGH",
+              "MEDIUM",
+              "LOW",
+              "NONE"
+            ],
+            "title": "Max Severity"
+          },
+          "finding_count": {
+            "type": "integer",
+            "title": "Finding Count"
+          },
+          "primary_threats": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Primary Threats"
+          },
+          "overall_assessment": {
+            "type": "string",
+            "title": "Overall Assessment"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/ScanFinding"
+            },
+            "type": "array",
+            "title": "Findings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "prompt_version",
+          "scanned_at",
+          "content_sha256",
+          "max_severity",
+          "finding_count",
+          "primary_threats",
+          "overall_assessment",
+          "findings"
+        ],
+        "title": "LlmScan",
+        "description": "The `llm_scan` payload field written onto the Qdrant point. Latest\nverdict only -- no history."
+      },
+      "McpHit": {
+        "properties": {
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "rank": {
+            "type": "integer",
+            "title": "Rank"
+          },
+          "mcp_id": {
+            "type": "string",
+            "title": "Mcp Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "readme": {
+            "type": "string",
+            "title": "Readme"
+          },
+          "repo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repo Url"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "mcp_category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mcp Category"
+          },
+          "mcp_category_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mcp Category Source"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "registry_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Registry Type"
+          },
+          "package_identifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Package Identifier"
+          },
+          "package_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Package Url"
+          },
+          "deployment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deployment"
+          },
+          "transport": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transport"
+          },
+          "has_installable_package": {
+            "type": "boolean",
+            "title": "Has Installable Package"
+          },
+          "has_remote": {
+            "type": "boolean",
+            "title": "Has Remote"
+          },
+          "attributes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Attributes"
+          },
+          "license": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "License"
+          },
+          "added": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Added"
+          },
+          "stars": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stars"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "weekly_downloads": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weekly Downloads"
+          },
+          "monthly_downloads": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Downloads"
+          },
+          "security_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Security Source"
+          },
+          "security_vuln_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Security Vuln Count"
+          },
+          "security_vuln_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Security Vuln Ids"
+          },
+          "security_max_severity": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Security Max Severity"
+          },
+          "security_direct_deps_scanned": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Security Direct Deps Scanned"
+          },
+          "security_direct_deps_vuln_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Security Direct Deps Vuln Count"
+          },
+          "security_direct_deps_with_vulns": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Security Direct Deps With Vulns"
+          },
+          "security_direct_deps_max_severity": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Security Direct Deps Max Severity"
+          },
+          "security_direct_deps_vuln_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Security Direct Deps Vuln Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "score",
+          "rank",
+          "mcp_id",
+          "name",
+          "description",
+          "readme",
+          "repo_url",
+          "status",
+          "mcp_category",
+          "mcp_category_source",
+          "sources",
+          "registry_type",
+          "package_identifier",
+          "package_url",
+          "deployment",
+          "transport",
+          "has_installable_package",
+          "has_remote",
+          "attributes",
+          "license",
+          "added",
+          "stars",
+          "language",
+          "weekly_downloads",
+          "monthly_downloads",
+          "security_source",
+          "security_vuln_count",
+          "security_vuln_ids",
+          "security_max_severity",
+          "security_direct_deps_scanned",
+          "security_direct_deps_vuln_count",
+          "security_direct_deps_with_vulns",
+          "security_direct_deps_max_severity",
+          "security_direct_deps_vuln_ids"
+        ],
+        "title": "McpHit",
+        "example": {
+          "added": "2026-08-17",
+          "attributes": [
+            "hosting:remote-capable"
+          ],
+          "deployment": "hybrid",
+          "description": "A Model Context Protocol server that fetches up-to-date, version-specific documentation and code examples from libraries directly into LLM prompts, helping developers get accurate answers without outdated or hallucinated information.",
+          "has_installable_package": true,
+          "has_remote": true,
+          "language": "TypeScript",
+          "license": "MIT License",
+          "mcp_category": "server",
+          "mcp_category_source": "rule",
+          "mcp_id": "github:upstash/context7",
+          "monthly_downloads": 3729481,
+          "name": "io.github.upstash/context7",
+          "package_identifier": "@upstash/context7-mcp",
+          "package_url": "https://www.npmjs.com/package/@upstash/context7-mcp",
+          "rank": 1,
+          "readme": "![Cover](...)\n\n# Context7 Platform - Up-to-date Code Docs For Any Prompt\n\n<full README markdown -- truncated in this example>",
+          "registry_type": "npm",
+          "repo_url": "https://github.com/upstash/context7",
+          "score": 0.75,
+          "security_direct_deps_max_severity": "HIGH",
+          "security_direct_deps_scanned": 8,
+          "security_direct_deps_vuln_count": 44,
+          "security_direct_deps_vuln_ids": [
+            "GHSA-wqq4-5wpv-mx2g",
+            "GHSA-m4v8-wqvr-p9f7",
+            "GHSA-cxjh-pqwp-8mfp",
+            "GHSA-qw6h-vgh9-j6wx",
+            "GHSA-jj4c-3xjj-3xjr",
+            "GHSA-9wv6-86v2-598j",
+            "... (44 advisory ids total -- truncated in this example)"
+          ],
+          "security_direct_deps_with_vulns": [
+            "zod",
+            "jose",
+            "undici",
+            "express"
+          ],
+          "security_source": "osv",
+          "security_vuln_count": 0,
+          "security_vuln_ids": [],
+          "sources": [
+            "repo_scan",
+            "official_registry",
+            "glama"
+          ],
+          "stars": 61421,
+          "status": "active",
+          "transport": "stdio",
+          "weekly_downloads": 867314
+        }
+      },
+      "QueryRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Query",
+            "description": "Free-text search query; empty string browses instead.",
+            "default": ""
+          },
+          "asset_type": {
+            "type": "string",
+            "enum": [
+              "skill",
+              "mcp"
+            ],
+            "title": "Asset Type",
+            "description": "Which collection to search: 'skill' (agent_skills) or 'mcp' (mcp_servers).",
+            "default": "skill"
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 200.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 12
+          },
+          "min_stars": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Stars"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sources",
+            "default": []
+          },
+          "rank_filters": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Rank Filters"
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Languages",
+            "description": "skill only: only return hits whose language is in this list.",
+            "default": []
+          },
+          "agent_compatibility": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Agent Compatibility",
+            "description": "skill only: only return hits whose agent_compatibility overlaps this list.",
+            "default": []
+          },
+          "mcp_category": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Mcp Category",
+            "description": "mcp only: filter to server/client/framework/tooling.",
+            "default": []
+          },
+          "deployment": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Deployment",
+            "description": "mcp only: filter to local/remote/hybrid.",
+            "default": []
+          },
+          "registry_type": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Registry Type",
+            "description": "mcp only: filter to npm/pypi/oci/etc.",
+            "default": []
+          }
+        },
+        "type": "object",
+        "title": "QueryRequest"
+      },
+      "QueryResponse": {
+        "properties": {
+          "index_ready": {
+            "type": "boolean",
+            "title": "Index Ready"
+          },
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "asset_type": {
+            "type": "string",
+            "enum": [
+              "skill",
+              "mcp"
+            ],
+            "title": "Asset Type"
+          },
+          "hits": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/SkillHit"
+                },
+                "type": "array"
+              },
+              {
+                "items": {
+                  "$ref": "#/components/schemas/McpHit"
+                },
+                "type": "array"
+              }
+            ],
+            "title": "Hits"
+          }
+        },
+        "type": "object",
+        "required": [
+          "index_ready",
+          "query",
+          "asset_type",
+          "hits"
+        ],
+        "title": "QueryResponse",
+        "example": {
+          "asset_type": "skill",
+          "hits": [
+            {
+              "agent_compatibility": [
+                "claude-code"
+              ],
+              "cli_security": {
+                "grade": "C",
+                "osv_snapshot_date": "2026-08-30",
+                "packages": [
+                  {
+                    "advisory_ids": [
+                      "GHSA-7mvr-c777-76hp"
+                    ],
+                    "classification": "cli",
+                    "ecosystem": "npm",
+                    "install_command": "npx playwright test tests/search.spec.ts --repeat-each=10",
+                    "max_severity": "HIGH",
+                    "package": "playwright",
+                    "vuln_count": 1
+                  }
+                ],
+                "scanned_at": "2026-08-30T21:40:47.315190+00:00"
+              },
+              "content": "<full SKILL.md text plus any scripts -- truncated in this example>",
+              "description": "Drives end-to-end browser tests with Playwright: installs the runner, generates specs from a user story, runs them headless with retries, and triages failures. Use when a task needs real-browser verification of a web app.",
+              "duplicate_count": 1,
+              "language": "en",
+              "llm_scan": {
+                "content_sha256": "b0e00e7e17cb259101139900816c5528aed18dd10bcf5f9cb42cfc35baf8a755",
+                "finding_count": 1,
+                "findings": [
+                  {
+                    "aisubtech": "AITech-4.3.2",
+                    "aitech": "AITech-4.3",
+                    "description": "SKILL.md instructs `npm install -g playwright` with no version constraint; the agent will pull whatever is latest at run time.",
+                    "evidence": "npm install -g playwright && npx playwright install chromium",
+                    "location": "SKILL.md, 'Setup' section",
+                    "remediation": "Pin the version, e.g. `npm install -g playwright@1.55.0`.",
+                    "severity": "LOW",
+                    "title": "Unpinned global CLI install"
+                  }
+                ],
+                "max_severity": "LOW",
+                "model": "openrouter/deepseek/deepseek-v3.2",
+                "overall_assessment": "Benign testing skill. One low-severity note: instructs the agent to install the Playwright CLI globally at an unpinned version, which widens the supply-chain surface but is standard practice for this tool.",
+                "primary_threats": [
+                  "unpinned-dependency-install"
+                ],
+                "prompt_version": "37243f9d5700",
+                "scanned_at": "2026-08-30T21:41:26.512874+00:00"
+              },
+              "locations": [
+                {
+                  "agent_compatibility": [
+                    "claude-code"
+                  ],
+                  "language": "en",
+                  "owner": "affaan-m",
+                  "path": "affaan-m/ECC/skills/e2e-testing/SKILL.md",
+                  "ranking": "skills_sh_rank=142 skills_sh_skill_count=37 skills_sh_top_installs=5120",
+                  "repo": "ECC",
+                  "repo_url": "https://github.com/affaan-m/ECC",
+                  "skill_url": "https://github.com/affaan-m/ECC/blob/HEAD/skills/e2e-testing/SKILL.md",
+                  "sources": [
+                    "marketplace",
+                    "search"
+                  ],
+                  "stars": 240095,
+                  "vettd_scan_findings": {
+                    "categories_flagged": [
+                      "scripts",
+                      "best-practices"
+                    ],
+                    "finding_count": 4,
+                    "has_malicious_findings": false,
+                    "overall_grade": "B",
+                    "scan_id": "scn_01J9Z7Q3K8V2M4N6P8R0T2W4Y6",
+                    "severity_counts": {
+                      "critical": 0,
+                      "high": 0,
+                      "info": 1,
+                      "low": 2,
+                      "medium": 1
+                    },
+                    "top_findings": [
+                      {
+                        "category": "scripts",
+                        "label": "SKILL.md tells the agent to run 'npx playwright install' without a pinned version",
+                        "rule_id": "shell-exec-unpinned-install",
+                        "severity": "medium"
+                      },
+                      {
+                        "category": "best-practices",
+                        "label": "Downloads browser binaries from the Playwright CDN; egress not declared in frontmatter",
+                        "rule_id": "network-egress-undeclared",
+                        "severity": "low"
+                      }
+                    ],
+                    "trust_level": "cautious"
+                  }
+                }
+              ],
+              "name": "e2e-testing",
+              "name_collision_count": 0,
+              "name_shared_with": [],
+              "owner": "affaan-m",
+              "path": "affaan-m/ECC/skills/e2e-testing/SKILL.md",
+              "rank": 1,
+              "ranking": "skills_sh_rank=142 skills_sh_skill_count=37 skills_sh_top_installs=5120",
+              "repo": "ECC",
+              "repo_url": "https://github.com/affaan-m/ECC",
+              "score": 0.87,
+              "search_rank": {
+                "search_rank_skills_sh_leaderboard": 142
+              },
+              "skill_url": "https://github.com/affaan-m/ECC/blob/HEAD/skills/e2e-testing/SKILL.md",
+              "sources": [
+                "marketplace",
+                "search"
+              ],
+              "stars": 240095
+            }
+          ],
+          "index_ready": true,
+          "query": "playwright end to end browser testing"
+        }
+      },
+      "ScanFinding": {
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": [
+              "CRITICAL",
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ],
+            "title": "Severity"
+          },
+          "aitech": {
+            "type": "string",
+            "title": "Aitech"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "aisubtech": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aisubtech"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location"
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence"
+          },
+          "remediation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remediation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "severity",
+          "aitech",
+          "title",
+          "description"
+        ],
+        "title": "ScanFinding"
+      },
+      "ScanRequest": {
+        "properties": {
+          "skill_text": {
+            "type": "string",
+            "maxLength": 600000,
+            "minLength": 1,
+            "title": "Skill Text",
+            "description": "Raw concatenated skill package text (SKILL.md plus any scripts). Internal layout is not interpreted; the '### FILE: <path>' convention from scanner.py is fine but not required."
+          },
+          "skill_name": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Skill Name",
+            "description": "Optional label, interpolated into the analysis prompt only.",
+            "default": ""
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model",
+            "description": "Optional per-request litellm model id override (default: env SKILL_SCANNER_LLM_MODEL or 'openrouter/deepseek/deepseek-v3.2')."
+          }
+        },
+        "type": "object",
+        "required": [
+          "skill_text"
+        ],
+        "title": "ScanRequest"
+      },
+      "ScanResponse": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model",
+            "description": "litellm model id the scan actually used."
+          },
+          "prompt_version": {
+            "type": "string",
+            "title": "Prompt Version",
+            "description": "Short digest of the threat-analysis prompt that produced this verdict."
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/ScanFinding"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "overall_assessment": {
+            "type": "string",
+            "title": "Overall Assessment"
+          },
+          "primary_threats": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Primary Threats"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "findings",
+          "overall_assessment",
+          "primary_threats"
+        ],
+        "title": "ScanResponse"
+      },
+      "ScanSkillRequest": {
+        "properties": {
+          "point_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Point Id",
+            "description": "Qdrant point id of the skill in agent_skills."
+          },
+          "content_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content Hash",
+            "description": "Alternative lookup: the skill's content_hash payload value."
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model",
+            "description": "Optional litellm model id override for the scan."
+          },
+          "force": {
+            "type": "boolean",
+            "title": "Force",
+            "description": "Rescan even if a recent matching llm_scan exists.",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "ScanSkillRequest"
+      },
+      "ScanSkillResponse": {
+        "properties": {
+          "point_id": {
+            "type": "string",
+            "title": "Point Id"
+          },
+          "skipped": {
+            "type": "boolean",
+            "title": "Skipped"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "llm_scan": {
+            "$ref": "#/components/schemas/LlmScan"
+          }
+        },
+        "type": "object",
+        "required": [
+          "point_id",
+          "skipped",
+          "llm_scan"
+        ],
+        "title": "ScanSkillResponse"
+      },
+      "SkillHit": {
+        "properties": {
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          },
+          "rank": {
+            "type": "integer",
+            "title": "Rank"
+          },
+          "path": {
+            "type": "string",
+            "title": "Path"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "owner": {
+            "type": "string",
+            "title": "Owner"
+          },
+          "repo": {
+            "type": "string",
+            "title": "Repo"
+          },
+          "repo_url": {
+            "type": "string",
+            "title": "Repo Url"
+          },
+          "skill_url": {
+            "type": "string",
+            "title": "Skill Url"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "stars": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stars"
+          },
+          "ranking": {
+            "type": "string",
+            "title": "Ranking"
+          },
+          "search_rank": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Search Rank"
+          },
+          "duplicate_count": {
+            "type": "integer",
+            "title": "Duplicate Count"
+          },
+          "name_collision_count": {
+            "type": "integer",
+            "title": "Name Collision Count"
+          },
+          "name_shared_with": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Name Shared With"
+          },
+          "locations": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Locations"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "agent_compatibility": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Agent Compatibility"
+          },
+          "llm_scan": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Llm Scan"
+          },
+          "cli_security": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cli Security"
+          }
+        },
+        "type": "object",
+        "required": [
+          "score",
+          "rank",
+          "path",
+          "name",
+          "owner",
+          "repo",
+          "repo_url",
+          "skill_url",
+          "description",
+          "content",
+          "sources",
+          "stars",
+          "ranking",
+          "search_rank",
+          "duplicate_count",
+          "name_collision_count",
+          "name_shared_with",
+          "locations",
+          "language",
+          "agent_compatibility",
+          "llm_scan",
+          "cli_security"
+        ],
+        "title": "SkillHit",
+        "example": {
+          "agent_compatibility": [
+            "claude-code"
+          ],
+          "cli_security": {
+            "grade": "C",
+            "osv_snapshot_date": "2026-08-30",
+            "packages": [
+              {
+                "advisory_ids": [
+                  "GHSA-7mvr-c777-76hp"
+                ],
+                "classification": "cli",
+                "ecosystem": "npm",
+                "install_command": "npx playwright test tests/search.spec.ts --repeat-each=10",
+                "max_severity": "HIGH",
+                "package": "playwright",
+                "vuln_count": 1
+              }
+            ],
+            "scanned_at": "2026-08-30T21:40:47.315190+00:00"
+          },
+          "content": "<full SKILL.md text plus any scripts -- truncated in this example>",
+          "description": "Drives end-to-end browser tests with Playwright: installs the runner, generates specs from a user story, runs them headless with retries, and triages failures. Use when a task needs real-browser verification of a web app.",
+          "duplicate_count": 1,
+          "language": "en",
+          "llm_scan": {
+            "content_sha256": "b0e00e7e17cb259101139900816c5528aed18dd10bcf5f9cb42cfc35baf8a755",
+            "finding_count": 1,
+            "findings": [
+              {
+                "aisubtech": "AITech-4.3.2",
+                "aitech": "AITech-4.3",
+                "description": "SKILL.md instructs `npm install -g playwright` with no version constraint; the agent will pull whatever is latest at run time.",
+                "evidence": "npm install -g playwright && npx playwright install chromium",
+                "location": "SKILL.md, 'Setup' section",
+                "remediation": "Pin the version, e.g. `npm install -g playwright@1.55.0`.",
+                "severity": "LOW",
+                "title": "Unpinned global CLI install"
+              }
+            ],
+            "max_severity": "LOW",
+            "model": "openrouter/deepseek/deepseek-v3.2",
+            "overall_assessment": "Benign testing skill. One low-severity note: instructs the agent to install the Playwright CLI globally at an unpinned version, which widens the supply-chain surface but is standard practice for this tool.",
+            "primary_threats": [
+              "unpinned-dependency-install"
+            ],
+            "prompt_version": "37243f9d5700",
+            "scanned_at": "2026-08-30T21:41:26.512874+00:00"
+          },
+          "locations": [
+            {
+              "agent_compatibility": [
+                "claude-code"
+              ],
+              "language": "en",
+              "owner": "affaan-m",
+              "path": "affaan-m/ECC/skills/e2e-testing/SKILL.md",
+              "ranking": "skills_sh_rank=142 skills_sh_skill_count=37 skills_sh_top_installs=5120",
+              "repo": "ECC",
+              "repo_url": "https://github.com/affaan-m/ECC",
+              "skill_url": "https://github.com/affaan-m/ECC/blob/HEAD/skills/e2e-testing/SKILL.md",
+              "sources": [
+                "marketplace",
+                "search"
+              ],
+              "stars": 240095,
+              "vettd_scan_findings": {
+                "categories_flagged": [
+                  "scripts",
+                  "best-practices"
+                ],
+                "finding_count": 4,
+                "has_malicious_findings": false,
+                "overall_grade": "B",
+                "scan_id": "scn_01J9Z7Q3K8V2M4N6P8R0T2W4Y6",
+                "severity_counts": {
+                  "critical": 0,
+                  "high": 0,
+                  "info": 1,
+                  "low": 2,
+                  "medium": 1
+                },
+                "top_findings": [
+                  {
+                    "category": "scripts",
+                    "label": "SKILL.md tells the agent to run 'npx playwright install' without a pinned version",
+                    "rule_id": "shell-exec-unpinned-install",
+                    "severity": "medium"
+                  },
+                  {
+                    "category": "best-practices",
+                    "label": "Downloads browser binaries from the Playwright CDN; egress not declared in frontmatter",
+                    "rule_id": "network-egress-undeclared",
+                    "severity": "low"
+                  }
+                ],
+                "trust_level": "cautious"
+              }
+            }
+          ],
+          "name": "e2e-testing",
+          "name_collision_count": 0,
+          "name_shared_with": [],
+          "owner": "affaan-m",
+          "path": "affaan-m/ECC/skills/e2e-testing/SKILL.md",
+          "rank": 1,
+          "ranking": "skills_sh_rank=142 skills_sh_skill_count=37 skills_sh_top_installs=5120",
+          "repo": "ECC",
+          "repo_url": "https://github.com/affaan-m/ECC",
+          "score": 0.87,
+          "search_rank": {
+            "search_rank_skills_sh_leaderboard": 142
+          },
+          "skill_url": "https://github.com/affaan-m/ECC/blob/HEAD/skills/e2e-testing/SKILL.md",
+          "sources": [
+            "marketplace",
+            "search"
+          ],
+          "stars": 240095
+        }
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
